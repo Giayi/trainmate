@@ -1,0 +1,17 @@
+.git
+node_modules
+dist
+docs
+src
+public
+scripts
+server/node_modules
+server/dist
+server/coverage
+server/test
+server/.env
+server/.env.*
+server/.data
+**/*.log
+**/*.tsbuildinfo
+*.png
