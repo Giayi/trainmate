@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  COACH
+  ADMIN
+}
+
+enum Gender {
+  female
+  male
+}
+
+enum Goal {
+  FAT_LOSS
+  MUSCLE_GAIN
+  SHAPING
+  FITNESS
+}
+
+enum Level {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum EquipmentAccess {
+  GYM
+  HOME
+  BODYWEIGHT
+}
+
+enum PlanSource {
+  RULE_ENGINE
+  LLM
+  COACH
+}
+
+enum CoachStudentStatus {
+  ACTIVE
+  PAUSED
+}
+
+enum AppointmentStatus {
+  UPCOMING
+  COMPLETED
+  CANCELLED
+}
+
+enum AppointmentType {
+  VIDEO_SESSION
+  VIDEO_REVIEW
+  CHAT_CONSULT
+  ASSESSMENT
+}
+
+model User {
+  id           String   @id @default(uuid())
+  phone        String   @unique
+  passwordHash String
+  name         String
+  roles        UserRole[]
+  profile      Profile?
+  coachProfile CoachProfile?
+
+  refreshTokens RefreshToken[]
+  checkins      Checkin[]
+  plans         TrainingPlan[]
+  coachLinks    CoachStudent[]      @relation("StudentLinks")
+  appointments  CoachAppointment[] @relation("StudentAppointments")
+  receipts      NotificationRecipient[]
+  conversations AIConversation[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserRole {
+  userId String
+  role   Role
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, role])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  tokenHash String    @unique
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Profile {
+  userId String @id
+
+  gender          Gender
+  age             Int
+  height          Float
+  weight          Float
+  targetWeight    Float
+  bodyType        String
+  goal            Goal
+  level           Level
+  daysPerWeek     Int
+  sessionMinutes  Int
+  equipmentAccess EquipmentAccess
+  dietPreference  String
+  injury          String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  updatedAt DateTime @updatedAt
+}
+
+model CoachProfile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  bio         String?
+  city        String?
+  specialties String[]
+
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  students      CoachStudent[]     @relation("CoachLinks")
+  appointments  CoachAppointment[] @relation("CoachAppointments")
+  plans         TrainingPlan[]     @relation("CoachPlans")
+  notifications CoachNotification[] @relation("CoachNotifications")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CoachStudent {
+  id        String             @id @default(uuid())
+  coachId   String
+  studentId String
+  status    CoachStudentStatus @default(ACTIVE)
+  note      String?
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  coach   CoachProfile @relation("CoachLinks", fields: [coachId], references: [id], onDelete: Cascade)
+  student User         @relation("StudentLinks", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([coachId, studentId])
+}
+
+model TrainingPlan {
+  id          String      @id @default(uuid())
+  userId      String
+  coachId     String?
+  title       String
+  goal        Goal
+  weeks       Int         @default(4)
+  currentWeek Int         @default(1)
+  daysPerWeek Int
+  level       Level
+  equipmentAccess EquipmentAccess
+  days        Json
+  aiNote      String
+  source      PlanSource  @default(RULE_ENGINE)
+  version     Int         @default(1)
+  generatedAt DateTime    @default(now())
+  createdAt   DateTime    @default(now())
+
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  coach CoachProfile? @relation("CoachPlans", fields: [coachId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, version])
+  @@index([userId, generatedAt])
+}
+
+model Checkin {
+  id         String   @id @default(uuid())
+  userId     String
+  date       DateTime @db.Date
+  workoutDone Boolean  @default(false)
+  dietDone    Boolean  @default(false)
+  waterDone   Boolean  @default(false)
+  sleepDone   Boolean  @default(false)
+  rpe        Int      @default(7)
+  weight     Float?
+  note       String   @default("")
+  duration   Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model CoachAppointment {
+  id        String            @id @default(uuid())
+  coachId   String
+  studentId String
+  startAt   DateTime
+  endAt     DateTime
+  type      AppointmentType
+  status    AppointmentStatus @default(UPCOMING)
+  note      String            @default("")
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  coach   CoachProfile @relation("CoachAppointments", fields: [coachId], references: [id], onDelete: Cascade)
+  student User         @relation("StudentAppointments", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([coachId, startAt, endAt])
+  @@index([studentId, startAt])
+}
+
+model CoachNotification {
+  id        String   @id @default(uuid())
+  coachId   String
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+
+  coach      CoachProfile           @relation("CoachNotifications", fields: [coachId], references: [id], onDelete: Cascade)
+  recipients NotificationRecipient[]
+
+  @@index([coachId, createdAt])
+}
+
+model NotificationRecipient {
+  id             String    @id @default(uuid())
+  notificationId String
+  userId         String
+  readAt         DateTime?
+  createdAt      DateTime  @default(now())
+
+  notification CoachNotification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  user         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationId, userId])
+  @@index([userId, readAt, createdAt])
+}
+
+model AIConversation {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AIMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model AIMessage {
+  id             String   @id @default(uuid())
+  conversationId String
+  role           String
+  content        String
+  source         String   @default("LOCAL")
+  createdAt      DateTime @default(now())
+
+  conversation AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}

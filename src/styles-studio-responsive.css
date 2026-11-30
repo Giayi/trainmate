@@ -1,0 +1,684 @@
+/* ============================================================
+   Coach Studio responsive
+   ============================================================ */
+.coach-console-entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(215, 247, 91, 0.18), transparent 40%),
+    var(--ink);
+  color: #f8f4e8;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.coach-console-entry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(23, 22, 18, 0.16);
+}
+
+.coach-console-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--lime);
+}
+
+.coach-console-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.coach-console-copy .card-eyebrow {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.coach-console-copy b {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.coach-console-copy small {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 6.5px;
+}
+
+.coach-console-entry > svg {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+@media (max-width: 1240px) {
+  .studio-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-overview-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .studio-attention-panel,
+  .recent-notices {
+    height: 100%;
+  }
+
+  .schedule-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: start;
+  }
+
+  .notice-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .notice-history-list {
+    max-height: none;
+  }
+
+  .notice-history {
+    order: 2;
+  }
+}
+
+@media (max-width: 1100px) {
+  .studio-student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-hero-main {
+    align-items: flex-start;
+  }
+
+  .studio-hero-actions {
+    flex-direction: column;
+  }
+
+  .studio-hero-actions .btn {
+    min-width: 120px;
+  }
+
+  .week-board {
+    overflow-x: auto;
+    grid-template-columns: repeat(7, minmax(130px, 1fr));
+  }
+
+  .week-column-body {
+    min-height: 220px;
+  }
+
+  .week-board::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  .student-detail-body {
+    grid-template-columns: 1fr;
+  }
+
+  .student-detail-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .student-side-tip {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 960px) {
+  .app-shell.is-studio .mobile-tabbar {
+    display: none;
+  }
+
+  .app-shell.is-studio .page-container {
+    padding-bottom: 38px;
+  }
+
+  .studio-tabs {
+    position: sticky;
+    top: 64px;
+    z-index: 10;
+    background: rgba(250, 247, 239, 0.94);
+    backdrop-filter: blur(14px);
+  }
+
+  .studio-hero {
+    padding: 20px 21px;
+  }
+
+  .studio-coach h1 {
+    font-size: 34px;
+  }
+
+  .studio-hero-actions {
+    flex-direction: row;
+  }
+
+  .studio-quick-actions {
+    gap: 8px;
+  }
+
+  .schedule-side {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .schedule-rule-card {
+    grid-column: 1 / -1;
+  }
+
+  .studio-student-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .student-detail-hero {
+    padding: 21px 23px;
+  }
+}
+
+@media (max-width: 760px) {
+  .studio-page {
+    --studio-mobile-pad: 16px;
+  }
+
+  .studio-hero {
+    padding: 18px 17px;
+    border-radius: 22px;
+  }
+
+  .studio-kicker {
+    font-size: 6px;
+  }
+
+  .studio-exit {
+    font-size: 6.5px;
+  }
+
+  .studio-hero-main {
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 16px;
+  }
+
+  .studio-coach {
+    gap: 10px;
+  }
+
+  .studio-coach > .coach-avatar {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .studio-greeting {
+    font-size: 7px;
+  }
+
+  .studio-coach h1 {
+    font-size: 27px;
+  }
+
+  .studio-coach-meta {
+    gap: 8px;
+    margin-top: 7px;
+  }
+
+  .studio-coach-meta > span {
+    font-size: 6px;
+  }
+
+  .studio-hero-actions {
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .studio-hero-actions .btn {
+    flex: 1;
+    min-width: 0;
+    min-height: 34px;
+    font-size: 8px;
+  }
+
+  .studio-hero-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 0;
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+
+  .studio-hero-stats > div {
+    padding: 0 12px;
+  }
+
+  .studio-hero-stats > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .studio-hero-stats b {
+    font-size: 18px;
+  }
+
+  .studio-tabs {
+    top: 60px;
+    margin: 11px 0;
+    padding: 3px;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .studio-tabs button {
+    flex: 0 0 auto;
+    min-height: 33px;
+    padding: 0 10px;
+    font-size: 8px;
+  }
+
+  .studio-tabs button svg {
+    display: none;
+  }
+
+  .studio-quick-actions {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .studio-quick-card {
+    padding: 10px 12px;
+  }
+
+  .studio-quick-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .studio-overview-grid {
+    gap: 11px;
+  }
+
+  .studio-overview-main,
+  .studio-overview-side {
+    gap: 10px;
+  }
+
+  .studio-overview-side {
+    display: flex;
+  }
+
+  .studio-panel {
+    padding: 15px;
+  }
+
+  .studio-panel-head h2 {
+    font-size: 15px;
+  }
+
+  .studio-timeline-row {
+    gap: 7px;
+  }
+
+  .studio-timeline-line {
+    display: none;
+  }
+
+  .studio-timeline-person {
+    flex: 1;
+  }
+
+  .timeline-status {
+    display: none;
+  }
+
+  .timeline-action {
+    font-size: 6px;
+    padding: 4px 6px;
+  }
+
+  .studio-panel-foot {
+    font-size: 6px;
+  }
+
+  .studio-panel-foot > span {
+    display: none;
+  }
+
+  .studio-panel-foot {
+    justify-content: flex-end;
+  }
+
+  .adherence-name {
+    width: 82px;
+  }
+
+  .studio-attention-panel {
+    padding: 15px;
+  }
+
+  .recent-notices {
+    padding: 15px;
+  }
+
+  .studio-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .studio-section-head h2 {
+    font-size: 22px;
+  }
+
+  .studio-section-head .btn {
+    width: 100%;
+  }
+
+  .student-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .student-filter-tabs {
+    width: 100%;
+  }
+
+  .student-filter-tabs button {
+    flex: 1;
+    padding: 0 7px;
+    font-size: 7px;
+  }
+
+  .student-search {
+    width: 100%;
+  }
+
+  .student-search input {
+    width: 100%;
+  }
+
+  .studio-student-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .studio-student-card {
+    padding: 14px;
+  }
+
+  .studio-student-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .studio-student-actions button {
+    min-height: 29px;
+  }
+
+  .schedule-summary-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .schedule-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .schedule-filter {
+    width: 100%;
+  }
+
+  .week-board {
+    grid-template-columns: repeat(7, 155px);
+    padding: 6px;
+  }
+
+  .week-column-body {
+    min-height: 190px;
+  }
+
+  .schedule-side {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .schedule-today-card,
+  .schedule-attention-card {
+    padding: 13px;
+  }
+
+  .notice-stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .notice-composer-card {
+    padding: 15px;
+  }
+
+  .notice-options-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .scheduled-row {
+    flex-wrap: wrap;
+  }
+
+  .scheduled-row span {
+    width: 100%;
+    margin-left: 22px;
+  }
+
+  .notice-composer-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .notice-composer-foot .btn {
+    width: 100%;
+  }
+
+  .notice-history {
+    padding: 15px;
+  }
+
+  .studio-modal-head {
+    flex-wrap: wrap;
+    padding-right: 22px;
+  }
+
+  .studio-modal-head h2 {
+    font-size: 21px;
+  }
+
+  .studio-modal-head > .builder-student-chip {
+    display: none;
+  }
+
+  .session-composer,
+  .plan-builder {
+    padding: 21px 17px 18px;
+  }
+
+  .composer-date-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .composer-time-grid {
+    gap: 3px;
+  }
+
+  .composer-time-grid button {
+    min-width: 47px;
+    flex: 1;
+  }
+
+  .studio-modal-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .studio-modal-foot > div {
+    width: 100%;
+  }
+
+  .studio-modal-foot > div .btn {
+    flex: 1;
+  }
+
+  .plan-builder .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-focus-row {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-preview-head h3 {
+    font-size: 19px;
+  }
+
+  .builder-day-meta {
+    display: none;
+  }
+
+  .builder-preview-head {
+    flex-wrap: wrap;
+  }
+
+  .student-detail-hero {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 17px;
+  }
+
+  .student-hero-avatar {
+    width: 56px;
+    height: 56px;
+  }
+
+  .student-hero-avatar > span {
+    font-size: 21px;
+  }
+
+  .student-hero-name h2 {
+    font-size: 23px;
+  }
+
+  .student-hero-copy > p {
+    font-size: 7px;
+  }
+
+  .student-hero-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .student-hero-actions .btn {
+    flex: 1;
+  }
+
+  .student-detail-body {
+    padding: 17px 16px 19px;
+    gap: 15px;
+  }
+
+  .student-metric-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .student-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .student-week-row {
+    gap: 3px;
+  }
+
+  .student-week-row > div {
+    padding: 5px 1px;
+  }
+
+  .student-detail-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .coach-console-entry {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .studio-coach h1 {
+    font-size: 24px;
+  }
+
+  .studio-hero-stats b {
+    font-size: 16px;
+  }
+
+  .studio-attention-head > b {
+    font-size: 18px;
+  }
+
+  .studio-section-head h2 {
+    font-size: 20px;
+  }
+
+  .studio-student-identity b {
+    font-size: 13px;
+  }
+
+  .schedule-summary-card {
+    padding: 9px;
+  }
+
+  .schedule-summary-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .notice-history-top {
+    flex-wrap: wrap;
+  }
+
+  .notice-channel {
+    margin-left: 0;
+  }
+
+  .recipient-chip {
+    font-size: 6.5px;
+  }
+
+  .student-metric-row b {
+    font-size: 17px;
+  }
+
+  .student-plan-card {
+    padding: 13px;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+.npm-cache
+.tmp
+.data
+.screenshots
+.screenshots-studio
+.screenshots-new
+.screenshots-monkey
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+*.local
+.DS_Store

@@ -1,0 +1,93 @@
+/* Generated phone type scale for pet + pose · scripts/scale-engagement-mobile.py */
+@media (max-width: 760px) {
+  /* ============================================================
+   Fitness pet
+   ============================================================ */
+.pet-banana-pill { font-size: 11px; }
+  .pet-stage-pill { font-size: 9px; }
+  .pet-mood-pill { font-size: 8.5px; }
+  .pet-rename { font-size: 8.5px; }
+  .pet-speech-name { font-size: 10px; }
+  .pet-speech-tags span { font-size: 8.5px; }
+  .pet-burst { font-size: 10px; }
+  .pet-level-copy span { font-size: 10px; }
+  .pet-level-copy b { font-size: 9px; }
+  .pet-level-progress > small { font-size: 8.5px; }
+  .pet-action b { font-size: 10px; }
+  .pet-action small { font-size: 8.5px; }
+  .pet-stat-head > span:nth-child(2) { font-size: 9px; }
+  .pet-stat-card > small { font-size: 8.5px; }
+  .pet-task-head p { font-size: 9px; }
+  .pet-task-badge { font-size: 8.5px; }
+  .pet-task-copy b { font-size: 10px; }
+  .pet-task-period { font-size: 8.5px; }
+  .pet-task-copy p { font-size: 8.5px; }
+  .pet-task-progress > span { font-size: 8.5px; }
+  .pet-task-reward > span { font-size: 8.5px; }
+  .pet-task-reward button { font-size: 8.5px; }
+  .pet-evolution-dot { font-size: 9px; }
+  .pet-evolution-item b { font-size: 10px; }
+  .pet-evolution-item small { font-size: 8.5px; }
+  .pet-evolution-item p { font-size: 8.5px; }
+  .pet-current-tag { font-size: 8.5px; }
+  .pet-evolution-next { font-size: 8.5px; }
+  .pet-data-grid span { font-size: 8.5px; }
+  .pet-data-grid b small { font-size: 8.5px; }
+  .pet-data-formula p { font-size: 8.5px; }
+  .pet-bond-card > p { font-size: 9px; }
+  .pet-bond-levels { font-size: 8.5px; }
+  .pet-bond-action { font-size: 9px; }
+  .pet-tip-card b { font-size: 9px; }
+  .pet-tip-card p { font-size: 8.5px; }
+  .pet-rename > p:not(.eyebrow) { font-size: 10px; }
+  .home-pet-copy > b { font-size: 12.5px; }
+  .home-pet-copy > p { font-size: 8.5px; }
+  .home-pose-copy > b { font-size: 12.5px; }
+  .home-pose-copy > p { font-size: 8.5px; }
+  .home-pose-tags span { font-size: 8.5px; }
+  .pet-banana-pill { font-size: 11px; }
+  .pet-muyu-count { font-size: 8.5px; }
+  .pet-muyu-card > p { font-size: 9px; }
+  .pet-muyu-float { font-size: 8.5px; }
+  .pet-muyu-sound { font-size: 8.5px; }
+  .pet-muyu-foot button { font-size: 8.5px; }
+  /* ============================================================
+   Pose detection lab
+   ============================================================ */
+.pose-privacy-pill { font-size: 10px; }
+  .pose-exercise-tabs button span { font-size: 11px; }
+  .pose-exercise-tabs button small { font-size: 8.5px; }
+  .pose-stage-identity b { font-size: 12.5px; }
+  .pose-stage-identity span { font-size: 8.5px; }
+  .pose-live-pill { font-size: 8.5px; }
+  .pose-engine-pill { font-size: 8.5px; }
+  .pose-stage-tag { font-size: 8.5px; }
+  .pose-stage-bottom { font-size: 8.5px; }
+  .pose-detection-lost { font-size: 9px; }
+  .pose-stage-placeholder p { font-size: 9px; }
+  .pose-engine-loading { font-size: 9px; }
+  .pose-mode-tabs button { font-size: 9px; }
+  .pose-stage-tip { font-size: 8.5px; }
+  .pose-quality-pill { font-size: 8.5px; }
+  .pose-score-value small { font-size: 8.5px; }
+  .pose-score-copy > span { font-size: 8.5px; }
+  .pose-score-copy > p { font-size: 9px; }
+  .pose-reliability { font-size: 8.5px; }
+  .pose-metric > span { font-size: 8.5px; }
+  .pose-metric > b { font-size: 12.5px; }
+  .pose-feedback-head { font-size: 9px; }
+  .pose-issue b { font-size: 9px; }
+  .pose-issue p { font-size: 8.5px; }
+  .pose-session-stats span { font-size: 8.5px; }
+  .pose-session-stats b small { font-size: 8.5px; }
+  .pose-trend > div { font-size: 8.5px; }
+  .pose-trend > div small { font-size: 8.5px; }
+  .pose-spark-empty { font-size: 8.5px; }
+  .pose-standard-metric { font-size: 8.5px; }
+  .pose-standard-card > p { font-size: 9px; }
+  .pose-cue-list span { font-size: 8.5px; }
+  .pose-cue-list b { font-size: 8.5px; }
+  .pose-howto-card li { font-size: 8.5px; }
+  .pose-privacy-card b { font-size: 10px; }
+  .pose-privacy-card p { font-size: 8.5px; }
+}

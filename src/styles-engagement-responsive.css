@@ -1,0 +1,516 @@
+/* ============================================================
+   Pet + pose responsive
+   ============================================================ */
+@media (max-width: 1240px) {
+  .pet-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .pet-evolution-card {
+    grid-row: span 2;
+  }
+
+  .pet-tip-card {
+    grid-column: 1 / -1;
+  }
+
+  .pose-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pose-lower-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pose-privacy-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 960px) {
+  .topbar-utility {
+    width: 32px;
+    height: 32px;
+  }
+
+  .pet-hero-content {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .pet-stage {
+    height: 280px;
+  }
+
+  .pet-stage-character {
+    width: 270px;
+    height: 280px;
+  }
+
+
+  .pet-side {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pose-exercise-tabs {
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .pose-exercise-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar-right {
+    gap: 3px;
+  }
+
+  .topbar-utility {
+    width: 30px;
+    height: 30px;
+  }
+
+  .topbar-utility svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .topbar-bell {
+    width: 32px;
+    height: 32px;
+  }
+
+  .topbar-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pet-page .page-heading-actions {
+    flex-wrap: wrap;
+  }
+
+  .pet-banana-pill {
+    flex: 1;
+    justify-content: center;
+    min-height: 33px;
+  }
+
+  .pet-layout {
+    gap: 11px;
+  }
+
+  .pet-main {
+    gap: 10px;
+  }
+
+  .pet-hero {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .pet-hero-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: 4px;
+  }
+
+  .pet-speech {
+    max-width: 100%;
+  }
+
+  .pet-speech > p {
+    font-size: 15px;
+  }
+
+  .pet-speech-tail {
+    display: none;
+  }
+
+  .pet-speech-tags {
+    margin-top: 9px;
+  }
+
+  .pet-stage {
+    width: 100%;
+    height: 243px;
+    margin-top: -6px;
+  }
+
+  .pet-stage-character {
+    width: 235px;
+    height: 240px;
+  }
+
+
+  .pet-hero-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    padding-top: 12px;
+  }
+
+  .pet-level-progress {
+    max-width: none;
+  }
+
+  .pet-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pet-action {
+    justify-content: center;
+  }
+
+  .pet-stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .pet-stat-card {
+    padding: 9px;
+  }
+
+  .pet-stat-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .pet-stat-head b {
+    font-size: 13px;
+  }
+
+  .pet-task-section {
+    padding: 14px;
+  }
+
+  .pet-task-head h2 {
+    font-size: 16px;
+  }
+
+  .pet-task-row {
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .pet-task-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pet-task-copy b {
+    font-size: 8.5px;
+  }
+
+  .pet-task-copy p {
+    line-height: 1.45;
+  }
+
+  .pet-task-progress {
+    max-width: none;
+  }
+
+  .pet-task-track {
+    max-width: none;
+  }
+
+  .pet-task-reward {
+    width: 75px;
+  }
+
+  .pet-task-reward > span {
+    font-size: 6px;
+  }
+
+  .pet-task-reward button {
+    padding: 4px 7px;
+  }
+
+  .pet-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .pet-evolution-card,
+  .pet-data-card,
+  .pet-bond-card,
+  .pet-muyu-card {
+    padding: 14px;
+  }
+
+  .pet-tip-card {
+    grid-column: auto;
+  }
+
+  .home-tool-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .home-pet-card,
+  .home-pose-card {
+    min-height: 104px;
+    padding: 11px;
+  }
+
+  .home-pet-art {
+    width: 82px;
+    height: 82px;
+    margin: -10px -5px -9px -8px;
+  }
+
+  .home-pet-copy > b,
+  .home-pose-copy > b {
+    font-size: 11px;
+  }
+
+  .home-pose-art {
+    width: 66px;
+    height: 66px;
+  }
+
+  .pose-page .page-heading-actions {
+    flex-wrap: wrap;
+  }
+
+  .pose-privacy-pill {
+    flex: 1;
+    justify-content: center;
+    min-height: 33px;
+  }
+
+  .pose-exercise-tabs {
+    display: flex;
+    gap: 4px;
+    margin: 0 -16px 10px;
+    padding: 0 16px 3px;
+  }
+
+  .pose-exercise-tabs button {
+    flex: 0 0 auto;
+    min-width: 90px;
+    min-height: 36px;
+    padding: 0 10px;
+  }
+
+  .pose-exercise-tabs button small {
+    display: none;
+  }
+
+  .pose-stage-head {
+    align-items: flex-start;
+    padding: 10px 12px;
+  }
+
+  .pose-stage-identity span {
+    display: none;
+  }
+
+  .pose-stage-status {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .pose-live-pill,
+  .pose-engine-pill {
+    font-size: 5.5px;
+  }
+
+  .pose-stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .pose-stage-bottom {
+    left: 11px;
+    right: 11px;
+    bottom: 9px;
+    font-size: 5.5px;
+  }
+
+  .pose-stage-tag {
+    font-size: 5.5px;
+  }
+
+  .pose-detection-lost {
+    max-width: calc(100% - 24px);
+    white-space: normal;
+    font-size: 6px;
+    text-align: left;
+  }
+
+  .pose-stage-controls {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .pose-mode-tabs {
+    flex: 1;
+  }
+
+  .pose-mode-tabs button {
+    flex: 1;
+    justify-content: center;
+    padding: 0 5px;
+    font-size: 6.5px;
+  }
+
+  .pose-mode-tabs button svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pose-control-actions {
+    margin-left: 0;
+  }
+
+  .pose-icon-action {
+    width: 28px;
+    height: 28px;
+  }
+
+  .pose-stage-tip {
+    font-size: 6px;
+    padding: 8px 10px;
+  }
+
+  .pose-analysis-card {
+    padding: 14px;
+  }
+
+  .pose-score-block {
+    gap: 10px;
+  }
+
+  .pose-score-block .progress-ring {
+    width: 112px !important;
+    height: 112px !important;
+  }
+
+  .pose-score-value b {
+    font-size: 25px;
+  }
+
+  .pose-score-copy > b {
+    font-size: 12px;
+  }
+
+  .pose-metric-grid {
+    gap: 4px;
+  }
+
+  .pose-metric {
+    padding: 5px;
+  }
+
+  .pose-metric > b {
+    font-size: 11px;
+  }
+
+  .pose-lower-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .pose-privacy-card {
+    grid-column: auto;
+  }
+
+  .pose-standard-card,
+  .pose-howto-card,
+  .pose-privacy-card {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 540px) {
+  .pet-stage {
+    height: 218px;
+  }
+
+  .pet-stage-character {
+    width: 208px;
+    height: 215px;
+  }
+
+
+  .pet-mood-pill {
+    display: none;
+  }
+
+  .pet-speech > p {
+    font-size: 14px;
+  }
+
+  .pet-stat-head > span:nth-child(2) {
+    font-size: 7px;
+  }
+
+  .pet-stat-head b {
+    font-size: 12px;
+  }
+
+  .pet-task-row {
+    flex-wrap: wrap;
+  }
+
+  .pet-task-copy {
+    flex: 1;
+  }
+
+  .pet-task-reward {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    padding-left: 37px;
+  }
+
+  .pet-task-reward button {
+    margin-left: 3px;
+  }
+
+  .home-pet-copy > p,
+  .home-pose-copy > p {
+    font-size: 6px;
+  }
+
+  .home-pose-tags {
+    display: none;
+  }
+
+  .pose-mode-tabs button {
+    font-size: 6px;
+  }
+
+  .pose-mode-tabs button svg {
+    display: none;
+  }
+
+  .pose-score-copy > p {
+    -webkit-line-clamp: 3;
+  }
+
+  .pose-session-stats b {
+    font-size: 13px;
+  }
+
+  .pose-standard-head h3,
+  .pose-howto-head h3 {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,2157 @@
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1320px) {
+  .sidebar {
+    width: 236px;
+  }
+
+  .app-main {
+    margin-left: 236px;
+  }
+
+  .page-container {
+    padding: 28px 28px 64px;
+  }
+
+  .topbar {
+    padding: 0 28px;
+  }
+
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr) 306px;
+  }
+
+  .plan-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .ai-layout {
+    grid-template-columns: minmax(0, 1fr) 298px;
+  }
+
+  .checkin-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+
+  .coach-card {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .coach-portrait-word {
+    font-size: 60px;
+  }
+
+  .plan-hero {
+    grid-template-columns: minmax(0, 1fr) 355px;
+    padding: 28px;
+  }
+
+  .plan-hero-stats {
+    gap: 17px;
+    padding-left: 22px;
+  }
+
+  .equipment-hero {
+    gap: 28px;
+    padding: 32px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-rail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .home-rail .date-card {
+    display: none;
+  }
+
+  .home-rail .equipment-mini-card {
+    grid-column: 1 / -1;
+  }
+
+  .equipment-mini-row {
+    max-width: 360px;
+  }
+
+  .plan-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-side {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+
+  .plan-principles {
+    grid-column: 1 / -1;
+  }
+
+  .plan-principles ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .ai-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-card {
+    height: 660px;
+    max-height: 660px;
+  }
+
+  .ai-side {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr 1fr;
+    align-items: stretch;
+  }
+
+  .ai-side .context-card,
+  .ai-side .ai-today-card {
+    height: 100%;
+  }
+
+  .checkin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkin-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .diet-log-card {
+    grid-row: span 2;
+  }
+
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .account-card,
+  .reset-demo,
+  .profile-disclaimer {
+    grid-column: 1 / -1;
+  }
+
+  .consultation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .consultation-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .prepare-card {
+    grid-column: 1 / -1;
+  }
+
+  .coach-chat-card {
+    height: 560px;
+    min-height: 480px;
+    max-height: 620px;
+  }
+
+  .video-consultation {
+    grid-template-columns: 1fr;
+  }
+
+  .video-side {
+    display: none;
+  }
+
+  .service-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .service-detail-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1120px) {
+  .plan-hero {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .plan-hero-stats {
+    padding: 19px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 0;
+    justify-content: flex-start;
+  }
+
+  .plan-hero-main {
+    min-height: 195px;
+  }
+
+  .equipment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-card {
+    grid-template-columns: 175px minmax(0, 1fr);
+    min-height: 315px;
+  }
+
+  .coaches-hero {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .service-type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .service-type-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .service-type-card > div {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .service-type-card > svg {
+    display: none;
+  }
+
+  .equipment-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .equipment-search-panel {
+    max-width: 620px;
+  }
+
+  .equipment-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-detail-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .caution-panel {
+    grid-row: span 2;
+  }
+
+  .profile-hero {
+    flex-wrap: wrap;
+    gap: 21px;
+  }
+
+  .profile-hero-stats {
+    width: 100%;
+    margin-left: 0;
+    padding: 17px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .checkin-summary {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .week-strip {
+    grid-column: 1 / -1;
+  }
+
+  .streak-summary {
+    grid-row: span 2;
+  }
+
+  .coach-guarantee {
+    flex-wrap: wrap;
+  }
+
+  .guarantee-grid {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .guarantee-cta {
+    margin-left: auto;
+  }
+
+  .coach-booking-layout {
+    grid-template-columns: minmax(0, 1fr) 335px;
+  }
+
+  .coach-booking-content {
+    padding: 23px 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    display: none;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .topbar {
+    height: 64px;
+    padding: 0 20px;
+  }
+
+  .topbar-breadcrumb,
+  .topbar-date,
+  .topbar-search,
+  .topbar-user-copy,
+  .topbar-user > svg {
+    display: none;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .mobile-brand b {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+
+  .topbar-user {
+    gap: 0;
+    padding: 3px;
+    border: 0;
+    background: transparent;
+  }
+
+  .topbar-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .page-container {
+    padding: 23px 20px 108px;
+  }
+
+  .mobile-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgba(214, 205, 187, 0.8);
+    background: rgba(250, 247, 239, 0.92);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 -8px 25px rgba(36, 29, 16, 0.04);
+  }
+
+  .mobile-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 0;
+    color: var(--muted-2);
+    font-size: 7.5px;
+  }
+
+  .mobile-tab-icon {
+    width: 31px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+  }
+
+  .mobile-tab.is-active {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .mobile-tab.is-active .mobile-tab-icon {
+    background: var(--ink);
+    color: var(--lime);
+  }
+
+  .mobile-tab--primary {
+    margin-top: -17px;
+  }
+
+  .mobile-tab--primary .mobile-tab-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(255, 90, 31, 0.28), 0 0 0 5px var(--paper);
+    position: relative;
+    z-index: 2;
+  }
+
+  .mobile-tab--primary.is-active .mobile-tab-icon {
+    background: var(--ink);
+    color: var(--lime);
+  }
+
+  .mobile-tab--primary > span:not(.mobile-tab-icon) {
+    margin-top: 2px;
+  }
+
+  .mobile-tab-glow {
+    position: absolute;
+    top: 10px;
+    width: 55px;
+    height: 55px;
+    border: 1px solid rgba(255, 90, 31, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .app-shell.is-consult .topbar {
+    display: none;
+  }
+
+  .app-shell.is-consult .page-container {
+    padding-top: 17px;
+    padding-bottom: 32px;
+  }
+
+  .app-shell.is-consult .mobile-tabbar {
+    display: none;
+  }
+
+  .home-heading,
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .home-heading h1,
+  .page-heading h1 {
+    font-size: 38px;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-rail {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-lower-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .body-card {
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+  }
+
+  .equipment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coach-card {
+    grid-template-columns: 165px minmax(0, 1fr);
+  }
+
+  .coach-chat-card {
+    height: calc(100dvh - 290px);
+    min-height: 440px;
+  }
+
+  .chat-card {
+    height: calc(100dvh - 245px);
+    min-height: 520px;
+    max-height: none;
+  }
+
+  .profile-editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+  }
+
+  .profile-preview > .card-eyebrow,
+  .preview-bmi-head,
+  .preview-save,
+  .preview-disclaimer {
+    grid-column: 1 / -1;
+  }
+
+  .profile-preview .bmi-scale,
+  .preview-advice {
+    grid-column: 1 / -1;
+  }
+
+  .preview-stat-list {
+    margin-top: 0;
+  }
+
+  .preview-goal {
+    align-self: end;
+  }
+
+  .preview-plan {
+    align-self: start;
+  }
+
+  .workout-layout {
+    grid-template-columns: minmax(0, 1fr) 350px;
+  }
+
+  .workout-main {
+    padding: 23px 25px;
+  }
+
+  .workout-panel {
+    padding: 23px 21px;
+  }
+
+  .workout-main h1 {
+    font-size: 44px;
+  }
+
+  .coach-booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .coach-booking-hero {
+    padding: 23px 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-container {
+    padding: 18px 16px 98px;
+  }
+
+  .topbar {
+    height: 60px;
+    padding: 0 16px;
+  }
+
+  .page-heading,
+  .home-heading {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .page-heading h1,
+  .home-heading h1 {
+    font-size: 33px;
+  }
+
+  .page-description,
+  .home-subtitle {
+    margin-top: 7px;
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  .page-heading-actions {
+    width: 100%;
+  }
+
+  .page-heading-actions .btn {
+    flex: 1;
+  }
+
+  .home-heading-actions {
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  .home-heading-actions .btn {
+    flex: 1;
+  }
+
+  .home-grid,
+  .home-main,
+  .home-rail {
+    gap: 14px;
+  }
+
+  .home-rail {
+    display: flex;
+  }
+
+  .equipment-mini-row {
+    max-width: none;
+  }
+
+  .body-card {
+    grid-template-columns: 1fr;
+    padding: 21px;
+  }
+
+  .body-card-main {
+    padding-right: 0;
+    padding-bottom: 17px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .body-card-stats {
+    padding: 16px 0 0;
+    padding-left: 0;
+  }
+
+  .body-stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+  }
+
+  .body-stat b {
+    font-size: 19px;
+  }
+
+  .goal-progress {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .body-edit {
+    margin-top: 12px;
+    padding-top: 0;
+  }
+
+  .bmi-display > strong {
+    font-size: 67px;
+  }
+
+  .today-card {
+    padding: 21px 20px 19px;
+    border-radius: 23px;
+  }
+
+  .today-card-body {
+    padding: 18px 0 15px;
+  }
+
+  .today-card-body h2 {
+    font-size: 34px;
+  }
+
+  .play-button {
+    width: 58px;
+    height: 58px;
+  }
+
+  .today-exercise {
+    min-height: 46px;
+  }
+
+  .today-card-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+  }
+
+  .today-card-foot .btn {
+    width: 100%;
+  }
+
+  .home-lower-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ai-strip {
+    padding: 12px 14px;
+  }
+
+  .ai-strip-copy b {
+    font-size: 10px;
+  }
+
+  .ai-strip-button {
+    display: none;
+  }
+
+  .plan-hero {
+    padding: 22px;
+    border-radius: 23px;
+  }
+
+  .plan-hero-main {
+    min-height: 0;
+  }
+
+  .plan-hero h2 {
+    margin-top: 15px;
+    font-size: 29px;
+  }
+
+  .plan-hero-stats {
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .plan-hero-stats .progress-ring {
+    width: 86px !important;
+    height: 86px !important;
+  }
+
+  .plan-stat-grid {
+    flex: 1;
+    gap: 13px;
+  }
+
+  .plan-stat-grid b {
+    font-size: 17px;
+  }
+
+  .plan-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 18px 0 13px;
+  }
+
+  .week-switcher {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .week-switcher button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .plan-toolbar-note {
+    font-size: 7.5px;
+  }
+
+  .plan-side {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-principles {
+    grid-column: auto;
+  }
+
+  .plan-principles ol {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .day-card-head {
+    grid-template-columns: 43px minmax(0, 1fr) 18px;
+    gap: 11px;
+    padding: 15px 16px;
+  }
+
+  .day-quick-stats {
+    display: none;
+  }
+
+  .day-index {
+    padding-right: 11px;
+  }
+
+  .day-index b {
+    font-size: 23px;
+  }
+
+  .day-title h3 {
+    font-size: 15px;
+  }
+
+  .day-card-body {
+    padding: 0 16px 15px;
+  }
+
+  .day-body-head {
+    gap: 9px;
+  }
+
+  .day-body-head > span:nth-child(2) {
+    display: none;
+  }
+
+  .exercise-row {
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 5px 8px;
+    padding: 10px 0;
+  }
+
+  .exercise-row-sets {
+    justify-self: end;
+  }
+
+  .exercise-row-rest,
+  .exercise-caution {
+    display: none;
+  }
+
+  .equipment-chip {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+
+  .exercise-cues {
+    margin-top: 3px;
+  }
+
+  .day-equipment-head b {
+    display: none;
+  }
+
+  .day-equipment-list {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+
+  .day-equipment-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .day-equipment-list button {
+    flex: 0 0 225px;
+  }
+
+  .day-tip {
+    flex-wrap: wrap;
+  }
+
+  .day-tip .text-link {
+    margin-left: 33px;
+  }
+
+  .plan-side {
+    gap: 12px;
+  }
+
+  .generator {
+    padding: 22px 19px;
+  }
+
+  .generator-head h2 {
+    font-size: 22px;
+  }
+
+  .generator-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .generator-foot > div {
+    justify-content: flex-end;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .generator-preview {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .preview-metric {
+    align-items: flex-start;
+    padding: 8px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .ai-layout {
+    gap: 14px;
+  }
+
+  .ai-mobile-context {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    margin: 0 0 12px;
+    scrollbar-width: none;
+  }
+
+  .ai-mobile-context::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ai-mobile-context span {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--muted);
+    font-size: 7px;
+  }
+
+  .ai-page > .page-heading {
+    display: none;
+  }
+
+  .ai-page .ai-mobile-context {
+    margin-top: 0;
+  }
+
+  .chat-card {
+    height: calc(100dvh - 205px);
+    min-height: 420px;
+    max-height: none;
+    border-radius: 20px;
+  }
+
+  .chat-scroll {
+    padding: 14px 15px 6px;
+  }
+
+  .message-bubble {
+    max-width: 87%;
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .chat-suggestions {
+    padding: 7px 14px;
+  }
+
+  .chat-composer {
+    margin: 0 14px;
+  }
+
+  .chat-head {
+    padding: 0 15px;
+  }
+
+  .chat-context-chip {
+    display: none;
+  }
+
+  .ai-side {
+    display: flex;
+  }
+
+  .ai-side .llm-card {
+    order: 3;
+  }
+
+  .context-card,
+  .ai-today-card {
+    padding: 17px;
+  }
+
+  .equipment-hero {
+    padding: 25px 21px;
+    border-radius: 23px;
+  }
+
+  .equipment-hero h1 {
+    margin-top: 12px;
+    font-size: 34px;
+    line-height: 1.12;
+  }
+
+  .equipment-hero-desc {
+    margin-top: 11px;
+    font-size: 9px;
+  }
+
+  .equipment-hero-stats {
+    gap: 22px;
+    margin-top: 20px;
+  }
+
+  .equipment-hero-stats b {
+    font-size: 19px;
+  }
+
+  .equipment-search-panel {
+    padding: 13px;
+  }
+
+  .equipment-search-box {
+    height: 46px;
+  }
+
+  .safety-strip {
+    align-items: flex-start;
+  }
+
+  .safety-strip button {
+    display: none;
+  }
+
+  .equipment-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin: 18px 0 13px;
+  }
+
+  .result-count {
+    padding-left: 2px;
+  }
+
+  .equipment-grid {
+    gap: 10px;
+  }
+
+  .equipment-art {
+    height: 130px;
+    padding: 11px;
+  }
+
+  .equipment-art-glyph {
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  .equipment-card:hover .equipment-art-glyph {
+    transform: translate(-50%, -53%) scale(0.86);
+  }
+
+  .equipment-card-body {
+    padding: 11px 12px;
+  }
+
+  .equipment-card-name {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .equipment-card-name h3 {
+    font-size: 15px;
+  }
+
+  .equipment-card-body > p {
+    font-size: 7.5px;
+  }
+
+  .equipment-muscles span:nth-child(n + 3) {
+    display: none;
+  }
+
+  .equipment-card-foot > span:first-child {
+    display: none;
+  }
+
+  .equipment-card-foot {
+    justify-content: flex-end;
+  }
+
+  .equipment-bottom-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .equipment-detail-hero {
+    min-height: 195px;
+    gap: 15px;
+    padding: 23px 20px;
+  }
+
+  .equipment-detail-art {
+    width: 105px;
+    height: 105px;
+    border-radius: 18px;
+  }
+
+  .equipment-detail-art svg {
+    width: 78px;
+    height: 78px;
+  }
+
+  .equipment-detail-title h2 {
+    font-size: 34px;
+  }
+
+  .equipment-detail-summary {
+    padding: 16px 20px 0;
+    font-size: 9px;
+  }
+
+  .equipment-detail-grid {
+    padding: 19px 20px 8px;
+    gap: 20px;
+  }
+
+  .equipment-detail-side {
+    grid-template-columns: 1fr;
+  }
+
+  .caution-panel {
+    grid-row: auto;
+  }
+
+  .equipment-detail-foot {
+    margin: 0 20px;
+  }
+
+  .coaches-hero {
+    padding: 25px 21px;
+    border-radius: 23px;
+  }
+
+  .coaches-hero h2 {
+    font-size: 36px;
+  }
+
+  .coaches-hero-stats {
+    gap: 22px;
+  }
+
+  .service-type-grid {
+    display: flex;
+  }
+
+  .service-type-card {
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .service-type-card > div {
+    min-width: 0;
+  }
+
+  .service-type-card > svg {
+    display: block;
+  }
+
+  .my-bookings {
+    padding: 15px;
+  }
+
+  .booking-row {
+    flex-wrap: wrap;
+  }
+
+  .booking-row-time {
+    margin-left: 0;
+    order: 4;
+  }
+
+  .booking-row .btn {
+    margin-left: auto;
+    order: 4;
+  }
+
+  .booking-status {
+    margin-left: auto;
+  }
+
+  .coach-filter-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .coach-filter-tabs {
+    width: 100%;
+  }
+
+  .coach-filter-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .coach-search {
+    flex: 1;
+  }
+
+  .coach-search input {
+    width: 100%;
+  }
+
+  .coach-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .coach-card-portrait {
+    min-height: 195px;
+  }
+
+  .coach-portrait-word {
+    left: 8px;
+    top: 7px;
+    font-size: 64px;
+    writing-mode: horizontal-tb;
+  }
+
+  .coach-card-avatar {
+    width: 105px !important;
+    height: 105px !important;
+  }
+
+  .coach-portrait-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .coach-card-body {
+    padding: 15px 15px 13px;
+  }
+
+  .coach-card-bio {
+    -webkit-line-clamp: 2;
+  }
+
+  .coach-card-quote {
+    display: none;
+  }
+
+  .coach-card-foot {
+    margin-top: 12px;
+  }
+
+  .coach-guarantee {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    padding: 17px;
+  }
+
+  .guarantee-head {
+    min-width: 0;
+  }
+
+  .guarantee-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guarantee-cta {
+    margin-left: 0;
+  }
+
+  .coach-booking-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .booking-panel {
+    order: -1;
+    width: 100%;
+    align-self: stretch;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .booking-panel-note {
+    display: block;
+  }
+
+  .note-section {
+    display: none;
+  }
+
+  .coach-booking-hero {
+    gap: 13px;
+    padding: 22px 20px;
+  }
+
+  .coach-booking-hero .coach-avatar {
+    width: 68px !important;
+    height: 68px !important;
+  }
+
+  .coach-booking-identity h2 {
+    font-size: 24px;
+  }
+
+  .coach-booking-identity h2 span {
+    display: none;
+  }
+
+  .coach-booking-meta {
+    gap: 8px;
+  }
+
+  .coach-booking-meta > span:last-child {
+    display: none;
+  }
+
+  .coach-booking-hero-stat {
+    display: none;
+  }
+
+  .coach-booking-content {
+    padding: 20px 19px;
+  }
+
+  .booking-panel {
+    padding: 19px;
+  }
+
+  .review-card {
+    padding: 9px 10px;
+  }
+
+  .success-ticket {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .success-ticket-price {
+    width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 5px;
+    padding: 10px 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .success-actions {
+    width: 100%;
+    flex-direction: column-reverse;
+  }
+
+  .success-actions .btn {
+    width: 100%;
+  }
+
+  .consultation-head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 16px;
+  }
+
+  .consultation-coach {
+    width: 100%;
+  }
+
+  .consultation-service {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .consultation-head-actions {
+    margin-left: auto;
+  }
+
+  .consultation-head-actions .btn:first-child {
+    display: none;
+  }
+
+  .consultation-tabs {
+    margin-top: 13px;
+  }
+
+  .consultation-tabs button {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 6px;
+    font-size: 8px;
+  }
+
+  .coach-chat-card {
+    height: calc(100dvh - 320px);
+    min-height: 390px;
+    max-height: none;
+  }
+
+  .coach-message-bubble {
+    max-width: 84%;
+    font-size: 8.5px;
+  }
+
+  .consultation-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .video-stage {
+    min-height: 460px;
+    border-radius: 18px;
+  }
+
+  .video-main-tile > .coach-avatar {
+    width: 110px !important;
+    height: 110px !important;
+  }
+
+  .video-self-tile {
+    width: 105px;
+    height: 72px;
+    right: 12px;
+    bottom: 76px;
+  }
+
+  .video-quality {
+    bottom: 76px;
+  }
+
+  .video-waiting {
+    padding: 0 25px;
+  }
+
+  .video-waiting h3 {
+    font-size: 15px;
+  }
+
+  .video-controls {
+    bottom: 13px;
+  }
+
+  .video-controls button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .service-detail-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .service-detail-main {
+    padding: 19px;
+  }
+
+  .checkin-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+  }
+
+  .streak-summary {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .week-strip {
+    grid-column: 1 / -1;
+    padding: 10px 14px;
+  }
+
+  .summary-stat {
+    padding: 12px 13px;
+  }
+
+  .summary-stat b {
+    font-size: 18px;
+  }
+
+  .checkin-form-card {
+    padding: 19px 16px;
+  }
+
+  .checkin-form-head h2 {
+    font-size: 20px;
+  }
+
+  .checkin-form-head p {
+    font-size: 7.5px;
+  }
+
+  .check-toggle-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .checkin-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .checkin-form-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checkin-form-foot .btn {
+    width: 100%;
+  }
+
+  .checkin-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .diet-log-card {
+    grid-row: auto;
+  }
+
+  .record-row {
+    flex-wrap: wrap;
+  }
+
+  .record-tags {
+    order: 4;
+    width: 100%;
+    padding-left: 48px;
+  }
+
+  .record-chevron {
+    display: none;
+  }
+
+  .profile-hero {
+    padding: 22px 20px;
+  }
+
+  .profile-avatar {
+    width: 65px;
+    height: 65px;
+  }
+
+  .profile-avatar > span {
+    font-size: 25px;
+  }
+
+  .profile-name-row h2 {
+    font-size: 25px;
+  }
+
+  .profile-hero-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  .profile-hero-stats b {
+    font-size: 19px;
+  }
+
+  .profile-layout {
+    margin-top: 14px;
+  }
+
+  .profile-side {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .body-profile-card,
+  .orders-card,
+  .llm-config-card {
+    padding: 18px;
+  }
+
+  .profile-data-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .order-row {
+    flex-wrap: wrap;
+  }
+
+  .order-amount {
+    margin-left: 0;
+  }
+
+  .order-status {
+    margin-left: auto;
+  }
+
+  .llm-config-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-editor {
+    padding: 21px 18px;
+  }
+
+  .profile-editor-head {
+    flex-direction: column;
+    gap: 9px;
+    padding-right: 20px;
+  }
+
+  .profile-editor-head h2 {
+    font-size: 23px;
+  }
+
+  .profile-editor-layout {
+    gap: 18px;
+  }
+
+  .profile-preview {
+    display: block;
+  }
+
+  .preview-stat-list {
+    margin-top: 13px;
+  }
+
+  .profile-editor-form .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .measure-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .llm-modal-content {
+    padding: 22px 19px;
+  }
+
+  .llm-steps p {
+    font-size: 7px;
+  }
+
+  .llm-interface > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .llm-interface span {
+    text-align: left;
+  }
+
+  .llm-modal-foot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workout-header {
+    height: 53px;
+    padding: 0 14px;
+  }
+
+  .workout-session-title,
+  .workout-header-divider {
+    display: none;
+  }
+
+  .workout-header-right {
+    gap: 7px;
+  }
+
+  .workout-pause {
+    padding: 5px 7px;
+    font-size: 6.5px;
+  }
+
+  .workout-layout {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .workout-main {
+    overflow: visible;
+    padding: 20px 17px 16px;
+  }
+
+  .workout-main h1 {
+    margin-top: 13px;
+    font-size: 41px;
+  }
+
+  .workout-visual {
+    height: 200px;
+    margin-top: 15px;
+  }
+
+  .workout-visual-glyph svg {
+    width: 130px;
+    height: 130px;
+  }
+
+  .workout-visual-index {
+    font-size: 94px;
+  }
+
+  .workout-cues {
+    gap: 6px 12px;
+    margin-top: 15px;
+  }
+
+  .workout-cues p {
+    font-size: 7.5px;
+  }
+
+  .workout-sequence,
+  .workout-coach-tip {
+    display: none;
+  }
+
+  .workout-panel {
+    overflow: visible;
+    padding: 20px 17px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 0;
+  }
+
+  .set-dots button > span {
+    width: 35px;
+    height: 35px;
+  }
+
+  .workout-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    min-height: 57px;
+    padding: 0 14px;
+    background: rgba(21, 20, 16, 0.94);
+    backdrop-filter: blur(14px);
+  }
+
+  .workout-nav {
+    min-width: 70px;
+    font-size: 7.5px;
+  }
+
+  .workout-complete {
+    padding: 25px 17px;
+  }
+
+  .complete-check {
+    width: 65px;
+    height: 65px;
+  }
+
+  .workout-complete h1 {
+    font-size: 34px;
+  }
+
+  .complete-stats {
+    width: 100%;
+  }
+
+  .complete-stats > div {
+    min-width: 0;
+    flex: 1;
+    padding: 11px 9px;
+  }
+
+  .complete-stats b {
+    font-size: 19px;
+  }
+
+  .complete-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .complete-actions .btn {
+    width: 100%;
+  }
+
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-panel {
+    max-height: 94dvh;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .modal-close {
+    top: 11px;
+    right: 11px;
+    background: rgba(20, 19, 15, 0.38);
+  }
+
+  .toast-viewport {
+    right: 16px;
+    bottom: 96px;
+    width: calc(100vw - 32px);
+  }
+
+  .toast {
+    padding: 11px 12px;
+  }
+}
+
+@media (max-width: 540px) {
+  .page-heading h1,
+  .home-heading h1 {
+    font-size: 30px;
+  }
+
+  .body-stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+
+  .body-card-head {
+    align-items: flex-start;
+  }
+
+  .today-exercise > div {
+    display: block;
+  }
+
+  .today-exercise small {
+    display: none;
+  }
+
+  .today-exercise-more {
+    font-size: 7px;
+  }
+
+  .streak-days span {
+    width: 21px;
+    height: 21px;
+  }
+
+  .equipment-mini-row {
+    gap: 2px;
+  }
+
+  .equipment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equipment-hero h1 {
+    font-size: 31px;
+  }
+
+  .equipment-art {
+    height: 155px;
+  }
+
+  .equipment-art-glyph {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  .equipment-card:hover .equipment-art-glyph {
+    transform: translate(-50%, -53%) scale(0.98);
+  }
+
+  .equipment-card-name {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  .equipment-card-name h3 {
+    font-size: 17px;
+  }
+
+  .equipment-muscles span:nth-child(n + 3) {
+    display: inline;
+  }
+
+  .equipment-card-foot > span:first-child {
+    display: flex;
+  }
+
+  .equipment-card-foot {
+    justify-content: space-between;
+  }
+
+  .equipment-detail-hero {
+    min-height: 0;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 18px 19px;
+  }
+
+  .equipment-detail-title {
+    align-items: center;
+  }
+
+  .equipment-detail-title h2 {
+    font-size: 31px;
+  }
+
+  .equipment-detail-muscles {
+    justify-content: center;
+  }
+
+  .equipment-save {
+    top: 13px;
+    right: 13px;
+  }
+
+  .equipment-detail-art {
+    width: 92px;
+    height: 92px;
+  }
+
+  .equipment-detail-art svg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .coach-card-portrait {
+    min-height: 175px;
+  }
+
+  .coach-card-avatar {
+    width: 92px !important;
+    height: 92px !important;
+  }
+
+  .coach-booking-hero {
+    padding-right: 18px;
+  }
+
+  .booking-section .coach-bio {
+    font-size: 8.5px;
+  }
+
+  .date-options {
+    gap: 3px;
+  }
+
+  .date-options button {
+    padding: 6px 2px;
+  }
+
+  .profile-hero {
+    gap: 16px;
+  }
+
+  .profile-identity {
+    gap: 12px;
+  }
+
+  .profile-avatar {
+    width: 57px;
+    height: 57px;
+  }
+
+  .profile-avatar > span {
+    font-size: 22px;
+  }
+
+  .profile-name-row h2 {
+    font-size: 23px;
+  }
+
+  .profile-hero-stats > div:nth-child(4) {
+    display: none;
+  }
+
+  .profile-hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .profile-data-grid {
+    gap: 13px 10px;
+  }
+
+  .llm-config-meta {
+    gap: 6px;
+  }
+
+  .checkin-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-stat:nth-of-type(4) {
+    display: none;
+  }
+
+  .checkin-form-head {
+    gap: 8px;
+  }
+
+  .checkin-form-head h2 {
+    font-size: 19px;
+  }
+
+  .check-toggle {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .check-toggle-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .check-toggle b {
+    font-size: 7.5px;
+  }
+
+  .diet-progress {
+    gap: 10px;
+  }
+
+  .progress-ring[style*='width: 92'] {
+    width: 75px !important;
+    height: 75px !important;
+  }
+
+  .water-cups button {
+    min-width: 27px;
+  }
+
+  .coach-chat-card {
+    height: calc(100dvh - 345px);
+    min-height: 350px;
+  }
+
+  .consultation-tabs button svg {
+    display: none;
+  }
+
+  .video-stage {
+    min-height: 420px;
+  }
+
+  .video-self-tile {
+    width: 88px;
+    height: 61px;
+    bottom: 68px;
+  }
+
+  .self-placeholder small {
+    display: none;
+  }
+
+  .video-controls {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .video-controls button {
+    width: 33px;
+    height: 33px;
+  }
+
+  .video-quality {
+    bottom: 69px;
+    font-size: 5.5px;
+  }
+
+  .video-waiting p {
+    font-size: 7px;
+  }
+
+  .service-detail-head {
+    flex-wrap: wrap;
+  }
+
+  .service-detail-head h2 {
+    font-size: 19px;
+  }
+
+  .receipt-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .workout-main h1 {
+    font-size: 36px;
+  }
+
+  .workout-visual {
+    height: 175px;
+  }
+
+  .workout-visual-glyph svg {
+    width: 110px;
+    height: 110px;
+  }
+
+  .workout-cues {
+    grid-template-columns: 1fr;
+  }
+
+  .set-dots {
+    gap: 4px;
+  }
+
+  .set-dots button > span {
+    width: 31px;
+    height: 31px;
+  }
+
+  .workout-footer-progress {
+    display: none;
+  }
+
+  .workout-footer {
+    justify-content: space-between;
+  }
+
+  .workout-complete h1 {
+    font-size: 29px;
+  }
+
+  .complete-stats span {
+    font-size: 6px;
+  }
+
+  .complete-stats b {
+    font-size: 17px;
+  }
+
+  .complete-note {
+    width: 100%;
+  }
+
+  .generator-head {
+    gap: 9px;
+  }
+
+  .generator-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .optimization-note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
