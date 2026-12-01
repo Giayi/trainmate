@@ -14,6 +14,7 @@ import {
   ScanLine,
   ShieldCheck,
   Sparkles,
+  SwitchCamera,
   Upload,
   Video,
 } from 'lucide-react'
@@ -36,6 +37,7 @@ interface PoseLabProps {
 
 type Mode = 'demo' | 'camera' | 'upload' | 'idle'
 type EngineStatus = 'idle' | 'loading' | 'ready' | 'error'
+type Facing = 'user' | 'environment'
 
 interface DemoPose {
   landmarks: PoseLandmarks
@@ -366,6 +368,8 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
   const [avgScore, setAvgScore] = useState(0)
   const [stageMessage, setStageMessage] = useState('')
   const [detectionLost, setDetectionLost] = useState(false)
+  const [facing, setFacing] = useState<Facing>('user')
+  const facingRef = useRef<Facing>('user')
 
   const guide = exerciseById(exercise)
   const tone = scoreLabel(analysis?.score ?? 0)
@@ -406,6 +410,7 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
     streamRef.current = null
     const video = videoRef.current
     if (video) {
+      video.onended = null
       video.pause()
       video.srcObject = null
     }
@@ -489,13 +494,19 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
     const dh = vh * scale
     const dx = (W - dw) / 2
     const dy = (H - dh) / 2
+    ctx.save()
+    // 取 ref 而不是 state：翻转后下一帧就生效，不用等这次 render 提交
+    if (modeRef.current === 'camera' && facingRef.current === 'user') {
+      ctx.translate(W, 0)
+      ctx.scale(-1, 1)
+    }
     ctx.drawImage(video, dx, dy, dw, dh)
     if (landmarks) {
-      ctx.save()
       ctx.translate(dx, dy)
       drawPose(ctx, landmarks, dw, dh, { color: '#D7F75B', lineWidth: 3.2, showPoints: true })
-      ctx.restore()
+      ctx.translate(-dx, -dy)
     }
+    ctx.restore()
     // frame corners
     ctx.strokeStyle = 'rgba(215,247,91,.45)'
     ctx.lineWidth = 2
@@ -608,7 +619,8 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
     }
   }
 
-  const startCamera = async () => {
+  const startCamera = async (nextFacing?: Facing): Promise<Facing | null> => {
+    const target: Facing = nextFacing === 'environment' || nextFacing === 'user' ? nextFacing : facing
     stopLoop()
     stopCamera()
     resetSession()
@@ -617,31 +629,59 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
     if (!engine) {
       setMode('demo')
       startDemo()
-      return
+      return null
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
+        video: {
+          width: { ideal: 1280 },
+          height: { ideal: 960 },
+          facingMode: { ideal: target },
+        },
         audio: false,
       })
       streamRef.current = stream
       const video = videoRef.current
-      if (!video) return
+      if (!video) return null
       video.srcObject = stream
       video.muted = true
       video.playsInline = true
       await video.play()
+      // 只有一个摄像头的设备会忽略 facingMode，以真实拿到的轨道为准，按钮文案才不会骗人
+      const actual = stream.getVideoTracks()[0]?.getSettings().facingMode
+      const resolved: Facing = actual === 'environment' || actual === 'user' ? actual : target
+      facingRef.current = resolved
+      setFacing(resolved)
       setMode('camera')
       modeRef.current = 'camera'
       setRunning(true)
       runningRef.current = true
       detectLoop()
+      return resolved
     } catch (error) {
       console.warn(error)
       showToast('无法使用摄像头', '请允许摄像头权限，或上传一段本地视频。', 'warning')
       setMode('idle')
       setRunning(false)
+      return null
     }
+  }
+
+  const flipCamera = async () => {
+    const next: Facing = facing === 'user' ? 'environment' : 'user'
+    const resolved = await startCamera(next)
+    if (!resolved) return
+    if (resolved !== next) {
+      showToast('这台设备没有该摄像头', '已保持在当前可用的摄像头上。', 'warning')
+      return
+    }
+    showToast(
+      resolved === 'environment' ? '已切到后置摄像头' : '已切到前置摄像头',
+      resolved === 'environment'
+        ? '后置不镜像，记得把手机固定好再开始。'
+        : '画面已镜像，和你照镜子时一致。',
+      'success',
+    )
   }
 
   const startUpload = async (file: File) => {
@@ -797,7 +837,7 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
             <video ref={videoRef} className="pose-source-video" playsInline muted />
             <div className="pose-stage-overlay">
               <div className="pose-stage-top-left">
-                <span className="pose-stage-tag">{mode === 'demo' ? '演示动作 · 模拟关键点' : mode === 'camera' ? '摄像头实时检测' : mode === 'upload' ? '本地视频分析' : '等待画面'}</span>
+                <span className="pose-stage-tag">{mode === 'demo' ? '演示动作 · 模拟关键点' : mode === 'camera' ? `${facing === 'environment' ? '后置' : '前置'}摄像头实时检测` : mode === 'upload' ? '本地视频分析' : '等待画面'}</span>
               </div>
               <div className="pose-stage-bottom">
                 <span>{guide.camera}</span>
@@ -818,7 +858,7 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
                   <h3>选择一种视频来源</h3>
                   <p>{stageMessage || '上传一段训练视频，或开启摄像头进行实时分析。'}</p>
                   <div>
-                    <button className="btn btn-accent btn-sm" onClick={startCamera}>
+                    <button className="btn btn-accent btn-sm" onClick={() => void startCamera()}>
                       <Camera size={14} />
                       开启摄像头
                     </button>
@@ -844,7 +884,7 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
                 <Sparkles size={14} />
                 演示动作
               </button>
-              <button className={mode === 'camera' ? 'is-active' : ''} onClick={startCamera}>
+              <button className={mode === 'camera' ? 'is-active' : ''} onClick={() => void startCamera()}>
                 <Camera size={14} />
                 摄像头
               </button>
@@ -854,6 +894,11 @@ export default function PoseLab({ onNavigate }: PoseLabProps) {
               </button>
             </div>
             <div className="pose-control-actions">
+              {mode === 'camera' && (
+                <button className="pose-icon-action" onClick={flipCamera} title={facing === 'user' ? '切换到后置摄像头' : '切换到前置摄像头'}>
+                  <SwitchCamera size={16} />
+                </button>
+              )}
               <button className="pose-icon-action" onClick={toggleRunning} title={running ? '暂停' : '继续'}>
                 {running ? <Pause size={16} /> : <Play size={16} />}
               </button>
