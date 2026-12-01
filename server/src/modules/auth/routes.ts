@@ -7,6 +7,7 @@ import { env } from '../../env'
 import { AppError } from '../../lib/errors'
 import { hashPassword, verifyPassword } from '../../lib/password'
 import { createRefreshToken, hashRefreshToken } from '../../lib/tokens'
+import { consumeCode, issueCode } from './verification'
 
 const roleSchema = Type.Union([Type.Literal('STUDENT'), Type.Literal('COACH'), Type.Literal('ADMIN')])
 const userSchema = Type.Object({
@@ -21,10 +22,13 @@ const credentialsSchema = {
   password: Type.String({ minLength: 8, maxLength: 72 }),
 }
 
+const codeSchema = Type.String({ pattern: '^\\d{6}$' })
+
 const refreshCookieOptions = {
   httpOnly: true,
   secure: env.isProduction,
-  sameSite: 'lax' as const,
+  // 前端与 API 跨站部署（如 Cloudflare Pages → 容器平台）时，浏览器只在 SameSite=None 下携带刷新 Cookie
+  sameSite: (env.isProduction ? 'none' : 'lax') as 'none' | 'lax',
   path: '/api/v1/auth',
 }
 
@@ -105,6 +109,100 @@ export async function authRoutes(app: AppInstance): Promise<void> {
   )
 
   app.post(
+    '/send-code',
+    {
+      schema: {
+        body: Type.Object({
+          phone: credentialsSchema.phone,
+          purpose: Type.Union([Type.Literal('LOGIN'), Type.Literal('RESET')]),
+        }),
+        response: { 202: Type.Object({ expiresIn: Type.Integer(), devCode: Type.Optional(Type.String()) }) },
+      },
+    },
+    async (request, reply) => {
+      const { phone, purpose } = request.body
+      if (purpose === 'RESET') {
+        const existing = await prisma.user.findUnique({ where: { phone }, select: { id: true } })
+        if (!existing) throw new AppError(404, 'PHONE_NOT_REGISTERED', '该手机号未注册')
+      }
+
+      const { code, expiresAt } = await issueCode(phone, purpose)
+      if (env.isProduction) {
+        request.log.info({ phone, purpose }, 'Verification code issued')
+      } else {
+        request.log.info({ phone, purpose, code }, 'Verification code issued (development)')
+      }
+
+      return reply.status(202).send({
+        expiresIn: Math.max(1, Math.round((expiresAt.getTime() - Date.now()) / 1000)),
+        ...(env.isProduction ? {} : { devCode: code }),
+      })
+    },
+  )
+
+  app.post(
+    '/login-by-code',
+    {
+      schema: {
+        body: Type.Object({ phone: credentialsSchema.phone, code: codeSchema }),
+        response: { 200: Type.Object({ accessToken: Type.String(), user: userSchema }) },
+      },
+    },
+    async (request, reply) => {
+      const { phone, code } = request.body
+      await consumeCode(phone, 'LOGIN', code)
+
+      let user = await prisma.user.findUnique({ where: { phone }, include: { roles: true } })
+      if (!user) {
+        // 验证码登录即注册：密码为随机占位，用户可通过找回密码设置自己的密码
+        user = await prisma.user.create({
+          data: {
+            phone,
+            name: `学员${phone.slice(-4)}`,
+            passwordHash: await hashPassword(createRefreshToken()),
+            roles: { create: { role: 'STUDENT' } },
+          },
+          include: { roles: true },
+        })
+      }
+
+      const roles = user.roles.map((item) => item.role)
+      const accessToken = await issueTokens(app, reply, user.id, roles)
+      return { accessToken, user: serializeUser(user) }
+    },
+  )
+
+  app.post(
+    '/reset-password',
+    {
+      schema: {
+        body: Type.Object({
+          phone: credentialsSchema.phone,
+          code: codeSchema,
+          password: Type.String({ minLength: 8, maxLength: 72 }),
+        }),
+        response: { 200: Type.Object({ success: Type.Boolean() }) },
+      },
+    },
+    async (request) => {
+      const { phone, code, password } = request.body
+      const user = await prisma.user.findUnique({ where: { phone }, select: { id: true } })
+      if (!user) throw new AppError(404, 'PHONE_NOT_REGISTERED', '该手机号未注册')
+
+      await consumeCode(phone, 'RESET', code)
+      const passwordHash = await hashPassword(password)
+      await prisma.$transaction([
+        prisma.user.update({ where: { id: user.id }, data: { passwordHash } }),
+        prisma.refreshToken.updateMany({
+          where: { userId: user.id, revokedAt: null },
+          data: { revokedAt: new Date() },
+        }),
+      ])
+      return { success: true }
+    },
+  )
+
+  app.post(
     '/refresh',
     {
       schema: {
@@ -148,7 +246,8 @@ export async function authRoutes(app: AppInstance): Promise<void> {
     },
   )
 
-  app.post('/logout', { preHandler: [app.authenticate] }, async (request, reply) => {
+  // 不强制 access token 有效：即使令牌过期，用户也应能清理刷新凭证
+  app.post('/logout', async (request, reply) => {
     const token = request.cookies.refresh_token
     if (token) {
       await prisma.refreshToken.updateMany({

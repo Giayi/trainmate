@@ -9,6 +9,7 @@ import './styles-coaches.css'
 import './styles-consult.css'
 import './styles-checkin.css'
 import './styles-profile.css'
+import './styles-auth.css'
 import './styles-workout.css'
 import './styles-studio.css'
 import './styles-studio-schedule.css'
@@ -25,11 +26,14 @@ import './styles-engagement-mobile-type.css'
 import './styles-legibility.css'
 import App from './App'
 import { AppProvider } from './store'
+import { AuthProvider } from './auth'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <AppProvider>
-      <App />
+      <AuthProvider>
+        <App />
+      </AuthProvider>
     </AppProvider>
   </React.StrictMode>,
 )

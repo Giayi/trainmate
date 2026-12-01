@@ -12,7 +12,8 @@ import {
   Dumbbell,
   KeyRound,
   Lock,
-  Mail,
+  LogIn,
+  LogOut,
   Pencil,
   RefreshCcw,
   ShieldCheck,
@@ -32,6 +33,8 @@ import {
   idealWeightRange,
 } from '../lib/fitness'
 import { getLLMStatus } from '../services/llm'
+import { useAuth } from '../auth'
+import { maskPhone } from '../services/auth'
 import { CoachAvatar, Modal, PageHeading } from '../components/ui'
 
 interface ProfileProps {
@@ -42,6 +45,7 @@ interface ProfileProps {
 
 export default function Profile({ onEditProfile, onNavigate, onEnterConsultation }: ProfileProps) {
   const { profile, plan, checkins, bookings, coachNotifications, resetDemo, showToast } = useApp()
+  const { user, mode: authMode, busy: authBusy, logout } = useAuth()
   const [llmModal, setLlmModal] = useState(false)
   const [reminders, setReminders] = useState(true)
   const [weeklyReport, setWeeklyReport] = useState(true)
@@ -77,6 +81,11 @@ VITE_LLM_MODEL=gpt-4o-mini`
     } catch {
       showToast('复制失败', '请手动选择配置文本。', 'warning')
     }
+  }
+
+  const handleLogout = async () => {
+    await logout()
+    showToast('已退出登录', '本机的演示数据仍会保留，随时可以重新登录。', 'success')
   }
 
   return (
@@ -293,6 +302,47 @@ VITE_LLM_MODEL=gpt-4o-mini`
         </div>
 
         <aside className="profile-side">
+          <section className="card account-auth-card">
+            <div className="account-auth-head">
+              <span className="card-eyebrow">ACCOUNT</span>
+              <h3>{user ? '账号已登录' : '登录你的账号'}</h3>
+            </div>
+            {user ? (
+              <>
+                <div className="account-auth-user">
+                  <span className="account-auth-avatar">{user.name.slice(0, 1)}</span>
+                  <div>
+                    <b>{user.name}</b>
+                    <span>{maskPhone(user.phone)}</span>
+                  </div>
+                  <span className={`auth-mode-chip is-${authMode}`}>
+                    <i />
+                    {authMode === 'api' ? '服务端' : '演示'}
+                  </span>
+                </div>
+                <div className="account-auth-actions">
+                  <button className="btn btn-ghost btn-sm" onClick={() => onNavigate('auth')}>
+                    账号中心
+                  </button>
+                  <button className="btn btn-ghost btn-sm" onClick={handleLogout} disabled={authBusy}>
+                    <LogOut size={14} />
+                    退出登录
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p className="account-auth-copy">登录后账号信息会保存在当前设备；未登录也可以继续体验全部演示功能。</p>
+                <div className="account-auth-actions">
+                  <button className="btn btn-dark btn-sm" onClick={() => onNavigate('auth')}>
+                    <LogIn size={15} />
+                    登录 / 注册
+                  </button>
+                </div>
+              </>
+            )}
+          </section>
+
           <section className="member-card">
             <div className="member-card-head">
               <span className="member-logo">
@@ -405,9 +455,9 @@ VITE_LLM_MODEL=gpt-4o-mini`
               隐私与数据
               <ChevronRight size={15} />
             </button>
-            <button onClick={() => showToast('已发送验证邮件', '演示环境：正式版将支持邮箱验证。')}>
-              <Mail size={17} />
-              邮箱与账号
+            <button onClick={() => onNavigate('auth')}>
+              <LogIn size={17} />
+              账号与登录
               <ChevronRight size={15} />
             </button>
             <div className="account-version">

@@ -1,0 +1,693 @@
+/* ============================================================
+   练伴 TRAINMATE · 登录与注册
+   ============================================================ */
+
+.auth-page .page-heading {
+  margin-bottom: 20px;
+}
+
+.auth-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.auth-mode-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.18);
+}
+
+.auth-mode-chip.is-api i {
+  background: var(--lime-strong);
+  box-shadow: 0 0 0 3px rgba(185, 217, 46, 0.2);
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* ---------- 左侧品牌区 ---------- */
+
+.auth-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 40px 38px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(215, 247, 91, 0.14), transparent 52%),
+    radial-gradient(110% 80% at 0% 100%, rgba(255, 90, 31, 0.2), transparent 55%),
+    linear-gradient(148deg, #201e17 0%, #181713 58%, #15140f 100%);
+  color: #f4f0e3;
+  box-shadow: var(--shadow);
+}
+
+.auth-hero-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 247, 91, 0.16);
+  pointer-events: none;
+}
+
+.auth-hero-ring--one {
+  width: 380px;
+  height: 380px;
+  right: -140px;
+  top: -120px;
+}
+
+.auth-hero-ring--two {
+  width: 240px;
+  height: 240px;
+  right: -60px;
+  top: -20px;
+  border-color: rgba(255, 90, 31, 0.22);
+}
+
+.auth-hero-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.auth-hero-brand > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.auth-hero-brand b {
+  font-size: 18px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+
+.auth-hero-brand span:not(.brand-mark) {
+  color: rgba(244, 240, 227, 0.54);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
+.auth-hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-hero-copy .eyebrow {
+  color: var(--lime);
+}
+
+.auth-hero-copy h2 {
+  font-size: clamp(24px, 2.4vw, 33px);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+}
+
+.auth-hero-copy > p:last-child {
+  max-width: 420px;
+  color: rgba(244, 240, 227, 0.62);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.auth-benefits {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.auth-benefits li > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--lime);
+}
+
+.auth-benefits li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.auth-benefits b {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-benefits span {
+  color: rgba(244, 240, 227, 0.58);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.auth-hero-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(244, 240, 227, 0.12);
+}
+
+.auth-hero-note .auth-mode-chip {
+  align-self: flex-start;
+  border-color: rgba(244, 240, 227, 0.16);
+  background: rgba(244, 240, 227, 0.07);
+  color: #f4f0e3;
+}
+
+.auth-hero-note p {
+  color: rgba(244, 240, 227, 0.54);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* ---------- 右侧表单区 ---------- */
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 34px 32px;
+}
+
+.auth-form-head h3 {
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+}
+
+.auth-form-head p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 20px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--paper-deep);
+}
+
+.auth-tab {
+  min-height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.auth-tab:hover {
+  color: var(--ink);
+}
+
+.auth-tab.is-active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auth-field .form-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.auth-input-wrap {
+  position: relative;
+}
+
+.auth-input.form-input {
+  height: 46px;
+  border-radius: 12px;
+  background: #fbf8f1;
+  font-size: 13px;
+  padding: 0 44px;
+}
+
+.auth-input-wrap .auth-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-2);
+  pointer-events: none;
+}
+
+.auth-eye {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.auth-eye:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.auth-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(214, 76, 47, 0.24);
+  border-radius: 11px;
+  background: #fdeee8;
+  color: var(--danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-error svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.auth-submit {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 4px;
+  font-size: 13.5px;
+}
+
+.auth-spin {
+  animation: auth-spin 1s linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 11px 13px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.auth-demo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.auth-demo b {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.auth-demo span {
+  color: var(--muted);
+  font-family: var(--font-num);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+.auth-demo button {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.auth-demo button:hover {
+  border-color: var(--ink);
+}
+
+.auth-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.auth-foot > button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent-deep);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-foot .auth-skip {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.auth-foot .auth-skip:hover {
+  color: var(--ink);
+}
+
+.auth-foot .auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- 验证码登录 / 找回密码 ---------- */
+
+.auth-tabs--sub {
+  margin-top: 10px;
+  padding: 4px;
+}
+
+.auth-tabs--sub .auth-tab {
+  min-height: 32px;
+  font-size: 12px;
+}
+
+.auth-code-wrap .auth-input {
+  padding-right: 112px;
+}
+
+.auth-code-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 96px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--accent-deep);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.auth-code-btn:hover:not(:disabled) {
+  border-color: var(--accent-deep);
+}
+
+.auth-code-btn:disabled {
+  color: var(--muted-2);
+  background: var(--paper);
+  cursor: not-allowed;
+}
+
+.auth-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- 已登录状态 ---------- */
+
+.auth-logged {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-logged-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.auth-avatar-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.auth-logged-head h3 {
+  font-size: 20px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.auth-logged-head p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-family: var(--font-num);
+  font-size: 12px;
+}
+
+.auth-meta {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.auth-meta > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.auth-meta span {
+  color: var(--muted-2);
+  font-size: 11.5px;
+}
+
+.auth-meta b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: right;
+}
+
+.auth-meta b.is-ok {
+  color: var(--green);
+}
+
+.auth-note {
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.auth-logged-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------- 「我的」账号卡片 ---------- */
+
+.account-auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 19px 20px;
+}
+
+.account-auth-head h3 {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 680;
+}
+
+.account-auth-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.account-auth-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.account-auth-user > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.account-auth-user b {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.account-auth-user span:not(.account-auth-avatar):not(.auth-mode-chip) {
+  color: var(--muted);
+  font-family: var(--font-num);
+  font-size: 11px;
+}
+
+.account-auth-user .auth-mode-chip {
+  margin-left: auto;
+  padding: 5px 9px;
+  font-size: 9.5px;
+}
+
+.account-auth-copy {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.account-auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.account-auth-actions .btn {
+  flex: 1 1 auto;
+}
+
+.topbar-avatar--guest {
+  background: var(--paper-deep);
+  color: var(--ink-soft);
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1080px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-hero {
+    padding: 32px 28px;
+    gap: 22px;
+  }
+
+  .auth-panel {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-hero {
+    padding: 26px 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .auth-hero-copy h2 {
+    font-size: 23px;
+  }
+
+  .auth-panel {
+    padding: 24px 18px;
+  }
+
+  .auth-foot .auth-skip {
+    margin-left: 0;
+  }
+}

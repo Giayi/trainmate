@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Banana,
   Bell,
@@ -9,6 +9,7 @@ import {
   Dumbbell,
   Home as HomeIcon,
   LayoutGrid,
+  LogIn,
   ScanLine,
   Search,
   Sparkles,
@@ -28,6 +29,8 @@ import Consultation from './pages/Consultation'
 import CoachStudio from './pages/CoachStudio'
 import Pet from './pages/Pet'
 import PoseLab from './pages/PoseLab'
+import Auth from './pages/Auth'
+import { useAuth } from './auth'
 import { useApp } from './store'
 import type { Coach, Equipment as EquipmentType, PlanDay } from './types'
 import { EquipmentDetail } from './components/EquipmentDetail'
@@ -48,6 +51,7 @@ type PageName =
   | 'studio'
   | 'pet'
   | 'pose'
+  | 'auth'
 
 interface Route {
   page: PageName
@@ -65,6 +69,7 @@ const PAGE_META: Record<PageName, { label: string; group: string }> = {
   consult: { label: '私教咨询室', group: '陪伴' },
   pet: { label: '小猴养成', group: '陪伴' },
   profile: { label: '我的练伴', group: '账户' },
+  auth: { label: '登录与注册', group: '账户' },
   studio: { label: '教练工作台', group: '教练端' },
 }
 
@@ -100,7 +105,10 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   },
   {
     label: '账户',
-    items: [{ page: 'profile', label: '我的练伴', icon: UserRound }],
+    items: [
+      { page: 'auth', label: '登录 / 注册', icon: LogIn },
+      { page: 'profile', label: '我的练伴', icon: UserRound },
+    ],
   },
 ]
 
@@ -117,7 +125,8 @@ function navigate(path: string) {
 }
 
 export default function App() {
-  const { profile, showToast } = useApp()
+  const { showToast } = useApp()
+  const { user, mode: authMode } = useAuth()
   const [route, setRoute] = useState<Route>(parseHash)
   const [profileOpen, setProfileOpen] = useState(false)
   const [equipment, setEquipment] = useState<EquipmentType | null>(null)
@@ -145,6 +154,15 @@ export default function App() {
     }
     navigate(path)
   }
+
+  const navGroups = useMemo(
+    () =>
+      NAV_GROUPS.map((group) => ({
+        ...group,
+        items: group.items.filter((item) => !(item.page === 'auth' && user)),
+      })).filter((group) => group.items.length > 0),
+    [user],
+  )
 
   const activePage = route.page === 'consult' ? 'coaches' : route.page
   const meta = PAGE_META[route.page]
@@ -196,6 +214,8 @@ export default function App() {
             onNavigate={go}
           />
         )
+      case 'auth':
+        return <Auth initialMode={route.params[0]} onNavigate={go} />
       case 'studio':
         return <CoachStudio onNavigate={go} />
       case 'pet':
@@ -219,7 +239,7 @@ export default function App() {
         </div>
 
         <nav className="sidebar-nav">
-          {NAV_GROUPS.map((group) => (
+          {navGroups.map((group) => (
             <div className="nav-group" key={group.label}>
               <span className="nav-group-label">{group.label}</span>
               {group.items.map((item) => {
@@ -253,11 +273,17 @@ export default function App() {
           </button>
         </div>
 
-        <button className="sidebar-user" onClick={() => go('profile')}>
-          <span className="sidebar-avatar">{profile.name.slice(-1)}</span>
+        <button className="sidebar-user" onClick={() => go(user ? 'profile' : 'auth')}>
+          <span className="sidebar-avatar">{user ? user.name.slice(0, 1) : '访'}</span>
           <div>
-            <b>{profile.name}</b>
-            <span>PLUS 会员 · 第 37 天</span>
+            <b>{user ? user.name : '未登录'}</b>
+            <span>
+              {user
+                ? authMode === 'api'
+                  ? '服务端账号 · 已登录'
+                  : '本地演示账号 · 已登录'
+                : '登录 / 注册'}
+            </span>
           </div>
           <span className="sidebar-user-arrow">↗</span>
         </button>
@@ -313,11 +339,17 @@ export default function App() {
               <Bell size={18} />
               <i />
             </button>
-            <button className="topbar-user" onClick={() => go('profile')}>
-              <span className="topbar-avatar">{profile.name.slice(-1)}</span>
+            <button className="topbar-user" onClick={() => go(user ? 'profile' : 'auth')}>
+              {user ? (
+                <span className="topbar-avatar">{user.name.slice(0, 1)}</span>
+              ) : (
+                <span className="topbar-avatar topbar-avatar--guest">
+                  <LogIn size={14} />
+                </span>
+              )}
               <span className="topbar-user-copy">
-                <b>{profile.name}</b>
-                <small>PLUS</small>
+                <b>{user ? user.name : '登录 / 注册'}</b>
+                <small>{user ? (authMode === 'api' ? 'API' : 'LOCAL') : 'ACCOUNT'}</small>
               </span>
               <ChevronDown size={14} />
             </button>

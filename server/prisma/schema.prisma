@@ -61,6 +61,11 @@ enum AppointmentType {
   ASSESSMENT
 }
 
+enum VerificationPurpose {
+  LOGIN
+  RESET
+}
+
 model User {
   id           String   @id @default(uuid())
   phone        String   @unique
@@ -102,6 +107,20 @@ model RefreshToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, expiresAt])
+}
+
+model VerificationCode {
+  id         String              @id @default(uuid())
+  phone      String
+  purpose    VerificationPurpose
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int                 @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime            @default(now())
+
+  @@index([phone, purpose, createdAt])
+  @@index([expiresAt])
 }
 
 model Profile {
