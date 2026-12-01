@@ -30,6 +30,7 @@ import CoachStudio from './pages/CoachStudio'
 import Pet from './pages/Pet'
 import PoseLab from './pages/PoseLab'
 import Auth from './pages/Auth'
+import Onboarding from './pages/Onboarding'
 import { useAuth } from './auth'
 import { useApp } from './store'
 import type { Coach, Equipment as EquipmentType, PlanDay } from './types'
@@ -125,7 +126,7 @@ function navigate(path: string) {
 }
 
 export default function App() {
-  const { showToast } = useApp()
+  const { showToast, onboarded } = useApp()
   const { user, mode: authMode } = useAuth()
   const [route, setRoute] = useState<Route>(parseHash)
   const [profileOpen, setProfileOpen] = useState(false)
@@ -225,6 +226,15 @@ export default function App() {
       default:
         return null
     }
+  }
+
+  if (!onboarded) {
+    return (
+      <>
+        <Onboarding />
+        <ToastViewport />
+      </>
+    )
   }
 
   return (
@@ -333,7 +343,7 @@ export default function App() {
             </button>
             <button
               className="topbar-bell"
-              onClick={() => showToast('2 条新消息', '周野教练发来一条课前提醒；你的本周训练报告已生成。', 'default')}
+              onClick={() => showToast('（演示）2 条新消息', '周野教练发来一条课前提醒；你的本周训练报告已生成。', 'default')}
               aria-label="通知"
             >
               <Bell size={18} />

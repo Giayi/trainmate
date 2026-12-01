@@ -100,7 +100,7 @@ export function CoachBooking({ coach, onClose, onEnterConsultation }: CoachBooki
       setCreated(booking)
       setPaying(false)
       setStage('success')
-      showToast('支付成功，预约已确认', `${coach.name} · ${selectedPackage.name} ${date.label} ${time}`, 'success')
+      showToast('（演示）预约已创建', `${coach.name} · ${selectedPackage.name} ${date.label} ${time} · 模拟支付，未发生真实扣款`, 'success')
     }, 900)
   }
 
@@ -137,9 +137,9 @@ export function CoachBooking({ coach, onClose, onEnterConsultation }: CoachBooki
             <span className="success-icon">
               <CheckCircle2 size={38} />
             </span>
-            <p className="eyebrow">BOOKING CONFIRMED</p>
-            <h3>预约成功，教练会提前联系你</h3>
-            <p>订单已支付，服务开始前 2 小时可免费改约一次。</p>
+            <p className="eyebrow">BOOKING CONFIRMED · DEMO</p>
+            <h3>预约已创建（演示）</h3>
+            <p>模拟支付未扣款；教练资料与联系流程均为演示内容，预约记录只保存在本机浏览器。</p>
             <div className="success-ticket">
               <div className="success-ticket-main">
                 <span>预约编号</span>
@@ -148,7 +148,7 @@ export function CoachBooking({ coach, onClose, onEnterConsultation }: CoachBooki
                 <p>{created.date} {created.time} · {selectedPackage?.duration}</p>
               </div>
               <div className="success-ticket-price">
-                <span>已支付</span>
+                <span>模拟支付</span>
                 <b>¥{created.amount}</b>
                 <small>微信支付 · 演示</small>
               </div>

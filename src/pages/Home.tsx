@@ -14,7 +14,7 @@ import {
   Utensils,
   Video,
 } from 'lucide-react'
-import { COACHES, EQUIPMENT, MEALS } from '../data'
+import { COACHES, EQUIPMENT, MEALS, dateOffset } from '../data'
 import { useApp } from '../store'
 import {
   calcMacros,
@@ -76,6 +76,13 @@ export default function Home({ onEditProfile, onStartWorkout, onOpenEquipment, o
     const checkin = checkins.find((c) => c.date === day.date && c.workoutDone)
     return checkin?.duration ?? 0
   })
+  const workoutDates = new Set(checkins.filter((c) => c.workoutDone).map((c) => c.date))
+  let streak = 0
+  // 今天还没练时从昨天开始数，避免连续记录“断”在今天
+  for (let offset = workoutDates.has(dateOffset(0)) ? 0 : -1; workoutDates.has(dateOffset(offset)); offset -= 1) {
+    streak += 1
+  }
+  const doneDays = last7.map((day) => workoutDates.has(day.date))
   const maxActivity = Math.max(60, ...activityValues)
   const totalMinutes = activityValues.reduce((sum, value) => sum + value, 0)
   const totalKcal = Math.round(totalMinutes * 8.4)
@@ -91,11 +98,15 @@ export default function Home({ onEditProfile, onStartWorkout, onOpenEquipment, o
         <div>
           <p className="eyebrow">{dateLabelCN()}</p>
           <h1>
-            {greeting()}，{profile.name.replace('林', '')}
+            {greeting()}，{profile.name}
             <span className="title-dot">.</span>
           </h1>
           <p className="home-subtitle">
-            {todayDone ? '今天的训练已经完成，恢复也是计划的一部分。' : '睡眠和恢复状态不错，适合完成一次中等强度训练。'}
+            {todayDone
+              ? '今天的训练已经完成，恢复也是计划的一部分。'
+              : checkins.length
+                ? '睡眠和恢复状态不错，适合完成一次中等强度训练。'
+                : '今天还没有训练记录，从一次 30 分钟的训练开始吧。'}
           </p>
         </div>
         <div className="home-heading-actions">
@@ -424,13 +435,13 @@ export default function Home({ onEditProfile, onStartWorkout, onOpenEquipment, o
               <Flame size={20} fill="currentColor" />
             </div>
             <div className="streak-value">
-              7 <small>天</small>
+              {streak} <small>天</small>
             </div>
-            <p>超过 82% 的练伴用户，保持住。</p>
+            <p>{streak > 0 ? '保持节奏，明天继续。' : '完成第一次训练，开启连续记录。'}</p>
             <div className="streak-days">
-              {Array.from({ length: 7 }).map((_, index) => (
-                <span key={index} className={index < 5 ? 'is-on' : ''}>
-                  {index < 5 ? <Check size={11} /> : ''}
+              {last7.map((day, index) => (
+                <span key={day.date} className={doneDays[index] ? 'is-on' : ''}>
+                  {doneDays[index] ? <Check size={11} /> : ''}
                 </span>
               ))}
             </div>

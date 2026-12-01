@@ -1,5 +1,5 @@
-import { SignJWT } from 'jose'
-import type { Env } from './core'
+import { SignJWT, jwtVerify } from 'jose'
+import { AppError, type Env } from './core'
 import { createRefreshToken, hashRefreshToken, randomId } from './crypto'
 import { db } from './db'
 
@@ -18,6 +18,28 @@ export async function signAccessToken(env: Env, userId: string, roles: string[])
     .setIssuedAt()
     .setExpirationTime(ACCESS_TTL)
     .sign(signingKey(env))
+}
+
+export function readCookie(request: Request, name: string): string | null {
+  const header = request.headers.get('Cookie') ?? ''
+  for (const part of header.split(';')) {
+    const [key, ...rest] = part.trim().split('=')
+    if (key === name) return rest.join('=')
+  }
+  return null
+}
+
+export async function authenticate(env: Env, request: Request): Promise<{ id: string; roles: string[] }> {
+  const header = request.headers.get('Authorization') ?? ''
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : ''
+  if (!token) throw new AppError(401, 'UNAUTHORIZED', '登录状态无效或已过期')
+  try {
+    const { payload } = await jwtVerify(token, signingKey(env), { algorithms: ['HS256'] })
+    if (!payload.sub) throw new Error('missing subject')
+    return { id: payload.sub, roles: Array.isArray(payload.roles) ? (payload.roles as string[]) : [] }
+  } catch {
+    throw new AppError(401, 'UNAUTHORIZED', '登录状态无效或已过期')
+  }
 }
 
 function cookie(name: string, value: string, maxAge: number): string {

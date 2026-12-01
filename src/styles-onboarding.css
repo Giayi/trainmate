@@ -1,0 +1,152 @@
+/* ---------- 新手引导 ---------- */
+
+.onboarding-page {
+  min-height: 100vh;
+  padding: 44px 24px 72px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 90, 31, 0.08), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(215, 247, 91, 0.16), transparent 30%),
+    var(--paper);
+}
+
+.onboarding-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.onboarding-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.onboarding-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.onboarding-brand b {
+  display: block;
+  font-size: 18px;
+}
+
+.onboarding-brand span {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--muted-2);
+}
+
+.onboarding-copy h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.15;
+}
+
+.onboarding-copy > p:last-child {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.onboarding-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.onboarding-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.onboarding-form {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+
+.onboarding-aside {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+}
+
+.onboarding-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.onboarding-skip {
+  border: 0;
+  background: none;
+  padding: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.onboarding-skip:hover {
+  color: var(--ink-soft);
+}
+
+.onboarding-points {
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--line-strong);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.onboarding-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.onboarding-points svg {
+  flex: none;
+  color: var(--muted-2);
+}
+
+@media (max-width: 960px) {
+  .onboarding-page {
+    padding: 28px 16px 56px;
+  }
+
+  .onboarding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-aside {
+    position: static;
+  }
+
+  .onboarding-form {
+    padding: 22px 18px;
+  }
+}

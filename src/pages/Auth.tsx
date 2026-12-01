@@ -20,7 +20,7 @@ import {
 } from 'lucide-react'
 import { useApp } from '../store'
 import { useAuth } from '../auth'
-import { DEMO_ACCOUNT, maskPhone, type CodePurpose } from '../services/auth'
+import { DEMO_ACCOUNT, maskPhone, probeAuthServer, type CodePurpose } from '../services/auth'
 import { PageHeading } from '../components/ui'
 
 interface AuthPageProps {
@@ -74,6 +74,23 @@ export default function Auth({ initialMode, onNavigate }: AuthPageProps) {
   const [sending, setSending] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [health, setHealth] = useState<{ state: 'checking' | 'configured' | 'unconfigured' | 'unreachable'; devCode: boolean }>(
+    authMode === 'api' ? { state: 'checking', devCode: false } : { state: 'configured', devCode: false },
+  )
+
+  useEffect(() => {
+    if (authMode !== 'api') return
+    let cancelled = false
+    probeAuthServer().then((result) => {
+      if (cancelled) return
+      if (!result) setHealth({ state: 'unreachable', devCode: false })
+      else if (!result.configured) setHealth({ state: 'unconfigured', devCode: false })
+      else setHealth({ state: 'configured', devCode: result.devCode })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     if (initialMode === 'register' || initialMode === 'login') {
@@ -205,7 +222,7 @@ export default function Auth({ initialMode, onNavigate }: AuthPageProps) {
       <PageHeading
         eyebrow="ACCOUNT · 登录与注册"
         title="登录练伴，训练数据跟着账号走"
-        description="注册后训练计划、打卡与私教服务会归入你的账号；未登录也可以继续体验全部演示功能。"
+        description="注册后使用服务端账号登录；训练计划与打卡数据暂存本机，云端同步仍在开发中。未登录也可以先体验全部功能。"
         actions={
           <span className={`auth-mode-chip is-${authMode}`}>
             <i />
@@ -233,7 +250,7 @@ export default function Auth({ initialMode, onNavigate }: AuthPageProps) {
               <br />
               训练记录、计划与预约都跟着你。
             </h2>
-            <p>AI 教练、真人私教、打卡数据共用同一份身体档案，换设备也能接着练。</p>
+            <p>AI 教练、真人私教、打卡数据共用同一份身体档案，随时接着练。</p>
           </div>
 
           <ul className="auth-benefits">
@@ -242,7 +259,7 @@ export default function Auth({ initialMode, onNavigate }: AuthPageProps) {
               <div>
                 <b>密码加密存储</b>
                 <span>
-                  {authMode === 'api' ? 'Argon2id 哈希 + JWT 会话，由服务端校验。' : 'SHA-256 加盐摘要，仅保存在本浏览器。'}
+                  {authMode === 'api' ? 'PBKDF2 哈希 + JWT 会话，由服务端校验。' : 'SHA-256 加盐摘要，仅保存在本浏览器。'}
                 </span>
               </div>
             </li>
@@ -269,13 +286,26 @@ export default function Auth({ initialMode, onNavigate }: AuthPageProps) {
             </span>
             <p>
               {authMode === 'api'
-                ? '账号由 Fastify + PostgreSQL 服务端校验，刷新凭证保存在 httpOnly Cookie 中。'
+                ? '账号由 Cloudflare Pages Functions + Neon PostgreSQL 校验，刷新凭证保存在 httpOnly Cookie 中。'
                 : '未配置 VITE_API_BASE_URL，账号数据仅保存在当前浏览器；部署后端并填入地址后自动切换服务端校验。'}
             </p>
           </div>
         </aside>
 
         <section className="auth-panel card">
+          {!user && authMode === 'api' && (health.state === 'unconfigured' || health.state === 'unreachable') && (
+            <div className={`auth-server-banner is-${health.state}`} role="status">
+              <AlertCircle size={16} />
+              <div>
+                <b>{health.state === 'unconfigured' ? '认证服务尚未配置' : '暂时无法连接认证服务'}</b>
+                <span>
+                  {health.state === 'unconfigured'
+                    ? '服务端缺少 DATABASE_URL / JWT_ACCESS_SECRET / PASSWORD_PEPPER 环境变量，注册与登录暂不可用；本机的训练、打卡功能不受影响。'
+                    : '请检查网络后刷新重试；本机的训练、打卡功能不受影响。'}
+                </span>
+              </div>
+            </div>
+          )}
           {user ? (
             <div className="auth-logged">
               <div className="auth-logged-head">
@@ -302,7 +332,7 @@ export default function Auth({ initialMode, onNavigate }: AuthPageProps) {
                 </div>
                 <div>
                   <span>数据存储</span>
-                  <b>{authMode === 'api' ? 'PostgreSQL（服务端）' : '当前浏览器 localStorage'}</b>
+                  <b>{authMode === 'api' ? '账号在服务端 · 训练数据在本机' : '当前浏览器 localStorage'}</b>
                 </div>
               </div>
 
@@ -464,7 +494,11 @@ export default function Auth({ initialMode, onNavigate }: AuthPageProps) {
                     </div>
                     <p className="auth-hint">
                       {authMode === 'api'
-                        ? '短信网关尚未接入，开发环境的验证码会写进服务端日志；生产环境只返回发送结果。'
+                        ? health.devCode
+                          ? '演示环境尚未接入短信通道：验证码会直接返回并自动填入。'
+                          : health.state === 'unconfigured'
+                            ? '认证服务尚未配置，验证码功能暂不可用。'
+                            : '短信通道尚未接入，若收不到验证码请改用密码登录。'
                         : '本地演示模式不会真的发短信，验证码直接返回并自动填入。'}
                     </p>
                   </div>

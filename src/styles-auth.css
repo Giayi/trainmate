@@ -488,6 +488,50 @@
   color: var(--muted);
 }
 
+/* ---------- 服务端状态横幅 ---------- */
+
+.auth-server-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md, 14px);
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.auth-server-banner svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.auth-server-banner div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.auth-server-banner b {
+  font-size: 13px;
+}
+
+.auth-server-banner span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.auth-server-banner.is-unconfigured {
+  border-color: rgba(214, 76, 47, 0.35);
+  background: rgba(214, 76, 47, 0.06);
+}
+
+.auth-server-banner.is-unconfigured svg {
+  color: var(--danger);
+}
+
 /* ---------- 已登录状态 ---------- */
 
 .auth-logged {

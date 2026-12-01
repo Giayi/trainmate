@@ -468,7 +468,7 @@ VITE_LLM_MODEL=gpt-4o-mini`
 
           <button className="reset-demo" onClick={resetDemo}>
             <RefreshCcw size={15} />
-            恢复演示数据
+            清空本机数据并重新引导
           </button>
           <p className="profile-disclaimer">
             练伴提供的训练与营养建议用于健康管理，不替代专业医疗诊断。如有慢性疾病、孕期或术后恢复需求，请先咨询医生。

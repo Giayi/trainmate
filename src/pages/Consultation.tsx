@@ -157,6 +157,13 @@ export default function Consultation({ coachId, bookingId, onBack, onNavigate }:
         </span>
       </div>
 
+      <div className="demo-banner">
+        <Info size={15} />
+        <span>
+          <b>演示会话：</b>消息与通话均为本机模拟，不会发送给真实教练；聊天记录只保存在本机浏览器。
+        </span>
+      </div>
+
       <section className="consultation-head">
         <div className="consultation-coach">
           <CoachAvatar coach={coach} size={62} />

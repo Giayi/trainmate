@@ -56,8 +56,37 @@ export class AuthError extends Error {
 const rawApiBase = ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '').trim()
 export const AUTH_API_BASE = rawApiBase.replace(/\/+$/, '')
 
-/** 配置了 VITE_API_BASE_URL 就走服务端认证，否则使用本地演示账号。 */
-export const authMode: AuthMode = AUTH_API_BASE ? 'api' : 'local'
+/**
+ * 生产构建默认走同源认证（Cloudflare Pages Functions），无需配置 VITE_API_BASE_URL；
+ * 本地 vite dev 未配置后端地址时退回本地演示账号，便于纯前端调试。
+ */
+export const authMode: AuthMode = AUTH_API_BASE || import.meta.env.PROD ? 'api' : 'local'
+
+export interface AuthServerHealth {
+  ok: boolean
+  configured: boolean
+  devCode: boolean
+}
+
+/** 探测同源认证服务是否已配置环境变量；网络失败或路由缺失返回 null。 */
+export async function probeAuthServer(): Promise<AuthServerHealth | null> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8000)
+  try {
+    const response = await fetch(`${AUTH_API_BASE}/api/v1/health`, {
+      credentials: 'include',
+      signal: controller.signal,
+    })
+    if (!response.ok) return null
+    const payload = (await response.json().catch(() => null)) as Partial<AuthServerHealth> | null
+    if (!payload || typeof payload.configured !== 'boolean') return null
+    return { ok: payload.ok === true, configured: payload.configured, devCode: payload.devCode === true }
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
 
 export const DEMO_ACCOUNT = {
   phone: '13800138000',

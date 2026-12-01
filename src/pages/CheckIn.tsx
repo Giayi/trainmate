@@ -164,7 +164,7 @@ export default function CheckIn({ onNavigate }: CheckInProps) {
             <span>连续训练</span>
             <b>{streak} <small>天</small></b>
           </div>
-          <p>超过 82% 的练伴用户</p>
+          <p>{streak > 0 ? '保持节奏，明天继续' : '完成第一次训练，开启连续记录'}</p>
         </div>
         <div className="summary-stat">
           <span>本周完成</span>
@@ -181,7 +181,7 @@ export default function CheckIn({ onNavigate }: CheckInProps) {
         <div className="summary-stat">
           <span>累计消耗</span>
           <b>{totalKcal.toLocaleString()}<small> kcal</small></b>
-          <p>相当于 4.2 个汉堡</p>
+          <p>相当于 {(totalKcal / 250).toFixed(1)} 个汉堡</p>
         </div>
         <div className="week-strip">
           {days.map((day) => {

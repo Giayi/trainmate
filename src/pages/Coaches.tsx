@@ -6,6 +6,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock3,
+  Info,
   MapPin,
   MessageCircle,
   Play,
@@ -52,7 +53,7 @@ export default function Coaches({ onOpenCoach, onEnterConsultation, onNavigate }
       <PageHeading
         eyebrow="1:1 HUMAN COACHING · 真人私教"
         title="动作有人看，坚持有人陪"
-        description="平台认证教练 · 视频带练 / 动作点评 / 图文咨询，按次付费，不满意可申请售后。"
+        description="演示版真人私教 · 教练资料、价格与保障条款均为示例，可体验预约 / 动作点评 / 图文咨询的完整流程。"
         actions={
           <>
             <button className="btn btn-ghost btn-sm" onClick={() => onNavigate('studio')}>
@@ -66,6 +67,13 @@ export default function Coaches({ onOpenCoach, onEnterConsultation, onNavigate }
           </>
         }
       />
+
+      <div className="demo-banner">
+        <Info size={15} />
+        <span>
+          <b>演示版私教：</b>教练资料、评价与价格均为示例内容；预约、支付与聊天记录只保存在本机浏览器，不会联系真实教练，也不会产生真实扣款。
+        </span>
+      </div>
 
       <section className="coaches-hero">
         <div className="coaches-hero-copy">
@@ -295,7 +303,7 @@ export default function Coaches({ onOpenCoach, onEnterConsultation, onNavigate }
           </div>
           <div>
             <CheckCircle2 size={16} />
-            <span><b>隐私保护</b>体测与咨询记录加密存储</span>
+            <span><b>本地留存</b>预约与咨询记录仅保存在本机浏览器</span>
           </div>
         </div>
         <button className="guarantee-cta" onClick={() => onOpenCoach(COACHES[0])}>

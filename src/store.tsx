@@ -5,9 +5,6 @@ import {
   DEFAULT_PET,
   DEFAULT_PLAN,
   DEFAULT_PROFILE,
-  SEED_BOOKINGS,
-  SEED_CHECKINS,
-  SEED_COACH_MESSAGES,
   SEED_COACH_NOTIFICATIONS,
   SEED_COACH_SESSIONS,
 } from './data'
@@ -28,6 +25,7 @@ import type {
 const STORAGE_KEY = 'lianban-demo-state-v1'
 
 interface AppState {
+  onboarded: boolean
   profile: Profile
   plan: TrainingPlan
   checkins: Checkin[]
@@ -43,6 +41,7 @@ interface AppState {
 
 interface AppContextValue extends AppState {
   toasts: ToastItem[]
+  completeOnboarding: (profile: Profile) => void
   updateProfile: (profile: Profile) => void
   applyPlan: (plan: TrainingPlan) => void
   saveCheckin: (checkin: Checkin) => void
@@ -68,30 +67,13 @@ interface AppContextValue extends AppState {
 const AppContext = createContext<AppContextValue | null>(null)
 
 function seedAIMessages(): ChatMessage[] {
-  const now = Date.now()
   return [
     {
       id: 'ai-welcome',
       role: 'assistant',
       content:
-        '下午好，小满。我看了你本周的打卡：已完成 4 次训练，平均 RPE 7.0，恢复状态不错。\n\n今天可以安排「下肢力量 · A」，我会重点提醒你右膝的稳定性。想先聊训练、饮食，还是让我帮你调整今天的强度？',
-      createdAt: new Date(now - 5 * 60000).toISOString(),
-      source: 'local',
-    },
-    {
-      id: 'ai-plan-brief',
-      role: 'assistant',
-      content:
-        '我先把今天的训练拆成 3 件事：\n• 热身 5 分钟：髋踝活动 + 原地高抬腿\n• 主训练：高脚杯深蹲、罗马尼亚硬拉、臀推，主项 RPE 控制在 7–8\n• 收尾：平板支撑 + 5 分钟拉伸\n\n右膝不稳定时，保加利亚分腿蹲改成箱式深蹲，脚后跟垫高 2cm，先做单侧控制测试。',
-      createdAt: new Date(now - 4 * 60000).toISOString(),
-      source: 'local',
-    },
-    {
-      id: 'ai-nutrition-brief',
-      role: 'assistant',
-      content:
-        '饮食上，今天目标 1,762 kcal、蛋白质 110g。你已记录早餐和午餐，晚餐优先补 35–40g 蛋白质，主食不用刻意减。训练后 30 分钟内先喝水，再补一份蛋白。',
-      createdAt: new Date(now - 3 * 60000).toISOString(),
+        '你好，我是小燃，你的 AI 教练。完成新手引导后，我会根据你的身体档案生成训练计划。训练、饮食、恢复上的问题都可以先问我，我会把计划与打卡作为上下文来回答。',
+      createdAt: new Date().toISOString(),
       source: 'local',
     },
   ]
@@ -101,14 +83,13 @@ function createInitialState(): AppState {
   const chen = COACH_STUDENTS.find((student) => student.id === 'chen-ke')
   const yu = COACH_STUDENTS.find((student) => student.id === 'yu-xiaoyu')
   return {
+    onboarded: false,
     profile: DEFAULT_PROFILE,
     plan: JSON.parse(JSON.stringify(DEFAULT_PLAN)) as TrainingPlan,
-    checkins: SEED_CHECKINS.map((c) => ({ ...c })),
-    bookings: SEED_BOOKINGS.map((b) => ({ ...b })),
+    checkins: [],
+    bookings: [],
     aiMessages: seedAIMessages(),
-    coachMessages: {
-      'zhou-ye': SEED_COACH_MESSAGES.map((m) => ({ ...m })),
-    },
+    coachMessages: {},
     savedEquipment: ['dumbbell', 'treadmill'],
     coachSessions: SEED_COACH_SESSIONS.map((session) => ({ ...session })),
     coachNotifications: SEED_COACH_NOTIFICATIONS.map((notice) => ({ ...notice })),
@@ -135,6 +116,7 @@ function loadState(): AppState {
         ? fallback.pet.name
         : oldName.slice(0, 12)
     return {
+      onboarded: typeof parsed.onboarded === 'boolean' ? parsed.onboarded : true,
       profile: { ...fallback.profile, ...(parsed.profile ?? {}) },
       plan: parsed.plan?.days?.length ? parsed.plan : fallback.plan,
       checkins: Array.isArray(parsed.checkins) ? parsed.checkins : fallback.checkins,
@@ -202,6 +184,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const updateProfile = useCallback((profile: Profile) => {
     setState((current) => ({ ...current, profile }))
+  }, [])
+
+  const completeOnboarding = useCallback((profile: Profile) => {
+    setState((current) => {
+      const plan = planForProfile(profile)
+      return {
+        ...current,
+        onboarded: true,
+        profile,
+        plan,
+        coachPlans: { ...current.coachPlans, 'lin-xiaoman': plan },
+        aiMessages: [
+          {
+            id: `ai-welcome-${Date.now()}`,
+            role: 'assistant',
+            content: `你好，${profile.name}！我是小燃，你的 AI 教练。已根据你的目标（${profile.goal} · 每周 ${profile.daysPerWeek} 练 · ${profile.equipmentAccess}）生成训练计划，先去「训练计划」看看。训练、饮食或伤病相关的问题随时问我。`,
+            createdAt: new Date().toISOString(),
+            source: 'local',
+          },
+        ],
+      }
+    })
   }, [])
 
   const applyPlan = useCallback((plan: TrainingPlan) => {
@@ -436,13 +440,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const resetDemo = useCallback(() => {
     localStorage.removeItem(STORAGE_KEY)
     setState(createInitialState())
-    showToast('演示数据已恢复', '可以重新体验完整的训练、打卡和私教预约流程。', 'success')
+    showToast('本机数据已清空', '回到新手引导，可以重新填写身体档案并生成计划。', 'success')
   }, [showToast])
 
   const value = useMemo<AppContextValue>(
     () => ({
       ...state,
       toasts,
+      completeOnboarding,
       updateProfile,
       applyPlan,
       saveCheckin,
@@ -467,6 +472,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [
       state,
       toasts,
+      completeOnboarding,
       updateProfile,
       applyPlan,
       saveCheckin,

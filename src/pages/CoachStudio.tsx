@@ -12,6 +12,7 @@ import {
   ChevronRight,
   ClipboardList,
   Clock3,
+  Info,
   LayoutDashboard,
   Plus,
   Search,
@@ -236,6 +237,13 @@ export default function CoachStudio({ onNavigate }: CoachStudioProps) {
           <div><span>需要跟进</span><b className="is-warn">{attentionStudents.length}<small> 位</small></b></div>
         </div>
       </section>
+
+      <div className="demo-banner">
+        <Info size={15} />
+        <span>
+          <b>演示工作台：</b>学员、排期、通知与课消数据均为示例，这里的操作只保存在本机浏览器，不影响任何真实教练账号。
+        </span>
+      </div>
 
       <nav className="studio-tabs">
         {[
