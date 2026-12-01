@@ -799,8 +799,8 @@
   .pet-bond-action { font-size: 9.5px; }
   .pet-tip-card b { font-size: 9.5px; }
   .pet-tip-card p { font-size: 9.5px; }
-  .pet-rename h2 { font-size: 22.66px; }
-  .pet-rename > p:not(.eyebrow) { font-size: 10.5px; }
+  .pet-rename-form h2 { font-size: 22.66px; }
+  .pet-rename-form > p:not(.eyebrow) { font-size: 10.5px; }
   .home-pet-copy > b { font-size: 13px; }
   .home-pet-copy > p { font-size: 9.5px; }
   .home-pose-copy > b { font-size: 13px; }

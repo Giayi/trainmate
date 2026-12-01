@@ -140,6 +140,7 @@ export function getPetTasks(pet: PetState, checkins: Checkin[], plan: TrainingPl
   const weekKey = weekPeriodKey()
   const claimedDaily = pet.claimedTasks[dayKey] ?? []
   const claimedWeekly = pet.claimedTasks[weekKey] ?? []
+  const petName = pet.name?.trim() || '小猴'
 
   const make = (
     id: string,
@@ -178,7 +179,7 @@ export function getPetTasks(pet: PetState, checkins: Checkin[], plan: TrainingPl
       dayKey,
       claimedDaily,
       '完成一次训练',
-      '让小猴吃到今天的“训练香蕉”',
+      `让${petName}吃到今天的“训练香蕉”`,
       todayRecord?.workoutDone ? 1 : 0,
       1,
       '次',
@@ -217,7 +218,7 @@ export function getPetTasks(pet: PetState, checkins: Checkin[], plan: TrainingPl
       dayKey,
       claimedDaily,
       '饮水达标',
-      '今天的小猴也需要补水',
+      `今天的${petName}也需要补水`,
       todayRecord?.waterDone ? 1 : 0,
       1,
       '天',
@@ -269,7 +270,7 @@ export function getPetTasks(pet: PetState, checkins: Checkin[], plan: TrainingPl
       weekKey,
       claimedWeekly,
       '连续打卡 7 天',
-      '小猴最喜欢长期主义的人',
+      `${petName}最喜欢长期主义的人`,
       streak,
       7,
       '天',
@@ -317,17 +318,18 @@ export function getPetSnapshot(pet: PetState, checkins: Checkin[], plan: Trainin
     100,
   )
 
+  const petName = pet.name?.trim() || '小猴'
   let speech: string
   if (!todayRecord) {
-    speech = '今天还没有打卡，小猴有点没精神。完成一次 20 分钟训练，就能让它开心起来。'
+    speech = `今天还没有打卡，${petName}有点没精神。完成一次 20 分钟训练，就能让它开心起来。`
   } else if (todayRecord.workoutDone && !todayRecord.dietDone) {
-    speech = '训练完成！但今天蛋白质还没记录，小猴想和你一起补点优质蛋白。'
+    speech = `训练完成！但今天蛋白质还没记录，${petName}想和你一起补点优质蛋白。`
   } else if (todayRecord.workoutDone && todayRecord.dietDone) {
-    speech = '训练和饮食都完成啦。小猴今天超有精神，尾巴都翘起来了。'
+    speech = `训练和饮食都完成啦。${petName}今天超有精神，尾巴都翘起来了。`
   } else if (todayRecord.dietDone) {
     speech = '饮食记录很棒！再陪我动一动，今天的香蕉就齐了。'
   } else {
-    speech = '慢慢来，先完成一件小事。小猴会一直在这里等你。'
+    speech = `慢慢来，先完成一件小事。${petName}会一直在这里等你。`
   }
 
   return {

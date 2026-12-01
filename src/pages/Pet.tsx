@@ -40,16 +40,19 @@ const TASK_ICONS: Record<string, ReactNode> = {
   'weekly-streak': <Sparkles size={17} />,
 }
 
+const NAME_MAX = 12
+
 export default function Pet({ onNavigate }: PetProps) {
   const { pet, checkins, plan, claimPetTask, feedPet, hitWoodfish, renamePet, showToast } = useApp()
   const [action, setAction] = useState<'idle' | 'happy' | 'eating'>('idle')
   const [renameOpen, setRenameOpen] = useState(false)
-  const [nameDraft, setNameDraft] = useState(pet.name)
+  const [nameDraft, setNameDraft] = useState('')
   const [burst, setBurst] = useState('')
   const [striking, setStriking] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
   const [muyuPulse, setMuyuPulse] = useState(0)
   const prevLevel = useRef<number | null>(null)
+  const nameInputRef = useRef<HTMLInputElement>(null)
   const actionTimer = useRef<number | null>(null)
   const burstTimer = useRef<number | null>(null)
   const strikeTimer = useRef<number | null>(null)
@@ -64,10 +67,15 @@ export default function Pet({ onNavigate }: PetProps) {
 
   useEffect(() => {
     if (prevLevel.current !== null && snapshot.levelInfo.level > prevLevel.current) {
-      showToast('小猴升级了', `Lv.${snapshot.levelInfo.level} · ${snapshot.levelInfo.name}，它更信任你了。`, 'success')
+      showToast(`${pet.name}升级了`, `Lv.${snapshot.levelInfo.level} · ${snapshot.levelInfo.name}形态，它更信任你了。`, 'success')
     }
     prevLevel.current = snapshot.levelInfo.level
-  }, [snapshot.levelInfo.level, snapshot.levelInfo.name, showToast])
+  }, [snapshot.levelInfo.level, snapshot.levelInfo.name, pet.name, showToast])
+
+  useEffect(() => {
+    if (!renameOpen) return
+    nameInputRef.current?.focus()
+  }, [renameOpen])
 
   useEffect(() => {
     return () => {
@@ -93,7 +101,7 @@ export default function Pet({ onNavigate }: PetProps) {
     }
     feedPet()
     triggerAction('eating', '+18 XP · 羁绊 +8')
-    showToast('小猴吃饱了', '香蕉 -12 · 经验 +18 · 羁绊 +8', 'success')
+    showToast(`${pet.name}吃饱了`, '香蕉 -12 · 经验 +18 · 羁绊 +8', 'success')
   }
 
   const handleWoodfish = () => {
@@ -120,25 +128,26 @@ export default function Pet({ onNavigate }: PetProps) {
   }
 
   const openRename = () => {
-    setNameDraft(pet.name)
+    setNameDraft('')
     setRenameOpen(true)
   }
 
   const saveName = () => {
-    if (!nameDraft.trim()) {
-      showToast('名字不能为空', '给小猴取一个 1–12 个字符的名字。', 'warning')
+    const nextName = nameDraft.trim().slice(0, NAME_MAX)
+    if (!nextName) {
+      showToast('名字不能为空', `给它取一个 1–${NAME_MAX} 个字符的名字。`, 'warning')
       return
     }
-    renamePet(nameDraft)
+    renamePet(nextName)
     setRenameOpen(false)
-    showToast('名字已更新', `以后就叫它「${nameDraft.trim()}」吧。`, 'success')
+    showToast('名字已更新', `以后就叫它「${nextName}」吧。`, 'success')
   }
 
   return (
     <div className="page pet-page">
       <PageHeading
         eyebrow="PET COMPANION · 养成系任务"
-        title="和小猴一起变强"
+        title={`和 ${pet.name} 一起变强`}
         description="训练次数、训练时长、饮食与饮水记录都会变成香蕉，养成属于你的健身小猴。"
         actions={
           <>
@@ -166,7 +175,7 @@ export default function Pet({ onNavigate }: PetProps) {
             <div className="pet-hero-top">
               <span className="pet-stage-pill">
                 <Sparkles size={13} />
-                {stage.name} · {stage.subtitle}
+                {stage.name}形态 · {stage.subtitle}
               </span>
               <span className="pet-mood-pill">
                 <i />
@@ -205,7 +214,7 @@ export default function Pet({ onNavigate }: PetProps) {
             <div className="pet-hero-foot">
               <div className="pet-level-progress">
                 <div className="pet-level-copy">
-                  <span>Lv.{snapshot.levelInfo.level} {snapshot.levelInfo.name}</span>
+                  <span>{pet.name} · Lv.{snapshot.levelInfo.level} {snapshot.levelInfo.name}形态</span>
                   <b>{snapshot.totalXp} / {snapshot.levelInfo.nextLevelXp || snapshot.totalXp} XP</b>
                 </div>
                 <div className="pet-xp-track">
@@ -213,7 +222,7 @@ export default function Pet({ onNavigate }: PetProps) {
                 </div>
                 <small>
                   {nextStage
-                    ? `再升 ${Math.max(1, nextStage.minLevel - snapshot.levelInfo.level)} 级进化为「${nextStage.name}」`
+                    ? `再升 ${Math.max(1, nextStage.minLevel - snapshot.levelInfo.level)} 级进化为「${nextStage.name}形态」`
                     : '已进化为最终形态'}
                 </small>
               </div>
@@ -318,7 +327,7 @@ export default function Pet({ onNavigate }: PetProps) {
             {nextStage && (
               <div className="pet-evolution-next">
                 <Sparkles size={14} />
-                距离「{nextStage.name}」还需要成长到 Lv.{nextStage.minLevel}
+                距离「{nextStage.name}形态」还需要成长到 Lv.{nextStage.minLevel}
               </div>
             )}
           </section>
@@ -326,7 +335,7 @@ export default function Pet({ onNavigate }: PetProps) {
           <section className="pet-data-card">
             <div className="pet-data-head">
               <span className="card-eyebrow">GROWTH DATA</span>
-              <h3>小猴的成长数据</h3>
+              <h3>{pet.name}的成长数据</h3>
             </div>
             <div className="pet-data-grid">
               <div><span>累计训练</span><b>{snapshot.totalWorkouts}<small> 次</small></b></div>
@@ -352,7 +361,7 @@ export default function Pet({ onNavigate }: PetProps) {
                 <h3>羁绊 {snapshot.bond}</h3>
               </div>
             </div>
-            <p>和小猴敲木鱼、完成周任务都会增加羁绊。羁绊越高，它越会主动提醒你休息和吃饭。</p>
+            <p>和{pet.name}敲木鱼、完成周任务都会增加羁绊。羁绊越高，它越会主动提醒你休息和吃饭。</p>
             <div className="pet-bond-track">
               <span style={{ width: `${snapshot.bond}%` }} />
             </div>
@@ -374,7 +383,7 @@ export default function Pet({ onNavigate }: PetProps) {
               </div>
               <span className="pet-muyu-count">功德 {pet.woodfishHits}</span>
             </div>
-            <p>轻敲一下，听木头回响。小猴会跟着你一起静下来。</p>
+            <p>轻敲一下，听木头回响。{pet.name}会跟着你一起静下来。</p>
             <button
               className={`pet-muyu-stage ${striking ? 'is-striking' : ''}`}
               onClick={handleWoodfish}
@@ -403,28 +412,32 @@ export default function Pet({ onNavigate }: PetProps) {
             <Banana size={17} />
             <p>
               <b>养成小提示</b>
-              如果某天没有训练，小猴会变蔫，但不会责怪你。补一条打卡记录，它就会重新精神起来。
+              如果某天没有训练，{pet.name}会变蔫，但不会责怪你。补一条打卡记录，它就会重新精神起来。
             </p>
           </section>
         </aside>
       </div>
 
       <Modal open={renameOpen} onClose={() => setRenameOpen(false)} size="sm" panelClassName="pet-rename-modal">
-        <div className="pet-rename">
+        <div className="pet-rename-form">
           <span className="pet-rename-icon"><Pencil size={20} /></span>
           <p className="eyebrow">RENAME YOUR PET</p>
-          <h2>给小猴取个名字</h2>
-          <p>它会在每次打卡后回应你。</p>
+          <h2>当前名字：{pet.name}</h2>
+          <p>输入框是空白的，打什么名字就叫什么，不会保留旧名字。</p>
           <input
+            ref={nameInputRef}
             className="form-input"
             value={nameDraft}
-            maxLength={12}
+            maxLength={NAME_MAX}
             onChange={(event) => setNameDraft(event.target.value)}
-            placeholder="例如：小猴"
+            placeholder={`当前叫「${pet.name}」，输入新名字`}
             onKeyDown={(event) => {
               if (event.key === 'Enter') saveName()
             }}
           />
+          <p>
+            保存后会叫它「{nameDraft.trim() || pet.name}」 · {nameDraft.trim().length}/{NAME_MAX}
+          </p>
           <div className="pet-rename-actions">
             <button className="btn btn-ghost" onClick={() => setRenameOpen(false)}>取消</button>
             <button className="btn btn-accent" onClick={saveName}>保存名字</button>

@@ -385,8 +385,8 @@ export default function Home({ onEditProfile, onStartWorkout, onOpenEquipment, o
                   {petClaimable > 0
                     ? `${petClaimable} 个任务奖励待领取`
                     : petSnapshot.todayWorkout
-                      ? '今天已经陪小猴动过啦'
-                      : '完成训练，让小猴更精神'}
+                      ? `今天已经陪${pet.name}动过啦`
+                      : `完成训练，让${pet.name}更精神`}
                 </p>
                 <span className="home-pet-progress">
                   <i style={{ width: `${petSnapshot.levelInfo.progress}%` }} />

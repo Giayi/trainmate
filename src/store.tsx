@@ -128,6 +128,12 @@ function loadState(): AppState {
     const parsed = JSON.parse(raw) as Partial<AppState>
     const fallback = createInitialState()
     const oldPet = parsed.pet as unknown as Record<string, unknown> | undefined
+    const oldName = typeof oldPet?.name === 'string' ? oldPet.name.trim() : ''
+    // 「小焰」是上一版 IP 的默认名：只有从没改过名的旧存档才迁移成小猴
+    const petName =
+      !oldName || (oldName === '小焰' && oldPet?.nameCustomized !== true)
+        ? fallback.pet.name
+        : oldName.slice(0, 12)
     return {
       profile: { ...fallback.profile, ...(parsed.profile ?? {}) },
       plan: parsed.plan?.days?.length ? parsed.plan : fallback.plan,
@@ -144,10 +150,7 @@ function loadState(): AppState {
       pet: {
         ...fallback.pet,
         ...(parsed.pet ?? {}),
-        name:
-          typeof oldPet?.name === 'string' && oldPet.name !== '小焰'
-            ? oldPet.name
-            : fallback.pet.name,
+        name: petName,
         bananas:
           typeof oldPet?.bananas === 'number'
             ? oldPet.bananas
@@ -426,7 +429,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!trimmed) return
     setState((current) => ({
       ...current,
-      pet: { ...current.pet, name: trimmed },
+      pet: { ...current.pet, name: trimmed, nameCustomized: true },
     }))
   }, [])
 

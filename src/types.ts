@@ -229,6 +229,7 @@ export interface PetState {
   lastFedAt?: string
   lastWoodfishAt?: string
   lastInteraction?: string
+  nameCustomized?: boolean
   claimedTasks: Record<string, string[]>
 }
 
